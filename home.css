@@ -1,0 +1,97 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.londrina-solid-thin {
+  font-family: "Londrina Solid", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.londrina-solid-light {
+  font-family: "Londrina Solid", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.londrina-solid-regular {
+  font-family: "Londrina Solid", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.londrina-solid-black {
+  font-family: "Londrina Solid", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+
+header {
+    background-color: #6C8E6B;
+    width: 100%;
+    height: 120px;
+}
+
+body {
+    background-color: #EDE5D0;
+}
+
+.header-container {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+}
+
+.header-container img {
+    width: 200px;
+    object-fit: contain;
+}
+
+.header-container nav {
+    display: flex;
+    gap: 70px
+}
+
+.header-container nav a {
+    font-size: 36px;
+    text-decoration: none;
+    color: white;
+    font-family: "Londrina Solid", sans-serif;
+}
+
+.header-container nav a:hover {
+    transform: scale(1.1);
+}
+
+.content{
+    margin: 80px;
+    justify-items: center;
+}
+
+.content .Título{
+    font-size: 40px;
+    font-family: "Londrina Solid", sans-serif;
+}
+
+@media (max-width: 430px) {
+
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .header-container nav {
+        flex-direction: column;
+    }
+
+    .header-container img {
+        width: 180px;
+    }
+}
