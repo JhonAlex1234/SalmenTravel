@@ -3,6 +3,7 @@
     margin: 0;
     box-sizing: border-box;
     transition: all 0.3s ease;
+    cursor: url("../images/pluma.png"), auto;
 }
 
 .londrina-solid-thin {
@@ -36,10 +37,6 @@ header {
     height: 120px;
 }
 
-body {
-    background-color: #EDE5D0;
-}
-
 .header-container {
     height: 100%;
     display: flex;
@@ -67,6 +64,10 @@ body {
 
 .header-container nav a:hover {
     transform: scale(1.1);
+}
+
+body {
+    background-color: #EDE5D0;
 }
 
 .content{

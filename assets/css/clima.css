@@ -3,6 +3,7 @@
     margin: 0;
     box-sizing: border-box;
     transition: all 0.3s ease;
+    cursor: url("../images/pluma.png"), auto;
 }
 
 .londrina-solid-thin {
