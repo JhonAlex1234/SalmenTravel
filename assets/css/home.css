@@ -62,8 +62,9 @@ header {
     font-family: "Londrina Solid", sans-serif;
 }
 
-.header-container nav a:hover {
-    transform: scale(1.1);
+.header-container nav a:hover{
+  transform:scale(1.06);
+  text-decoration:underline;
 }
 
 body {
