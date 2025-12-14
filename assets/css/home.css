@@ -6,6 +6,10 @@
         cursor: url("../images/pluma.png"), auto;
     }
 
+    body {
+        background-color: #EDE5D0;
+    }
+
     header {
         background-color: #6C8E6B;
         width: 100%;
@@ -42,16 +46,13 @@
         text-decoration: underline;
     }
 
-    body {
-        background-color: #EDE5D0;
-    }
-
     h2 {
         font-family: "Jaini Purva";
         font-size: 45px;
         line-height: 1.1;
     }
 
+    /* NOTEBOOK SCROLL */
     .notebook-scroll {
         width: 100%;
         display: flex;
@@ -61,10 +62,11 @@
         padding-bottom: 20px;
     }
 
-    /* Scrollbar de manera bonita */
+    /* Scrollbar bonito, para que quede a conjunto con la web */
     .notebook-scroll::-webkit-scrollbar {
         height: 8px;
     }
+
     .notebook-scroll::-webkit-scrollbar-thumb {
         background: #b8a88a;
         border-radius: 10px;
@@ -209,7 +211,7 @@
         overflow: hidden;
     }
 
-    /* Header de la tarjeta */
+    /* Header tarjetas */
     .empezar-header {
         width: 100%;
         background: #B86954;
@@ -226,11 +228,11 @@
         margin: 0;
     }
 
-    .empezar-content{
+    .empezar-content {
         padding: 40px 30px 60px 30px;
     }
 
-    /* TARJETAS PEQUEÑAS */
+    /* MINI TARJETAS */
     .mini-card {
         width: 300px;
         min-height: 250px;
@@ -264,7 +266,7 @@
         margin-top: 10px;
     }
 
-    /* Washi tape de encima de las mini-tarjetas */
+    /* Washi tape */
     .washitape {
         width: 150px;
         height: 40px;
@@ -276,85 +278,7 @@
         border-bottom: 3px solid rgba(0,0,0,0.08);
     }
 
-    /* MENÚ HAMBURGUESA */
-    .menu-icon {
-        display: none;
-        cursor: pointer;
-    }
-
-    .menu-icon img {
-        width: 40px;
-        height: auto;
-    }
-
-    /* Menú deslizante, para hacer la web responsive */
-    .mobile-menu {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        background-color: #6C8E6B;
-        padding: 90px 20px 40px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-        z-index: 10;
-        transform: translateX(-100%);
-        opacity: 0;
-        /* Para que el usuario no pueda clicar nada cuando el menú está puesto */
-        pointer-events: none;
-        transition: transform 0.4s ease, opacity 0.3s ease;
-    }
-
-    .mobile-menu.show {
-        transform: translateX(0);
-        opacity: 1;
-        pointer-events: auto;
-    }
-
-    /* Botón de cerrar el menú hamburguesa */
-    .close-btn {
-        position: absolute;
-        top: 25px;
-        right: 20px;
-        background: none;
-        border: none;
-        padding: 0;
-        cursor: pointer;
-
-        width: 35px;
-        height: 35px;
-        z-index: 20;
-    }
-
-    .close-btn img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-
-    /* Enlaces dentro del menú hamburguesa */
-    .mobile-menu a {
-        font-size: 28px;
-        font-family: "Londrina Solid";
-        color: white;
-        text-decoration: none;
-        padding-left: 10px;
-    }
-
-    .mobile-menu a:hover {
-        text-decoration: underline;
-    }
-
     @media (max-width: 900px) {
-        .header-container nav {
-            display: none;
-        }
-
-        .menu-icon {
-            display: block;
-        }
 
         .notebook-scroll {
             justify-content: flex-start;
@@ -380,6 +304,7 @@
     }
 
     @media (max-width: 430px) {
+
         .header-container {
             flex-direction: column;
             gap: 20px;
