@@ -6,7 +6,6 @@
         cursor: url("../images/pluma.png"), auto;
     }
 
-    /* HEADER */
     header {
         background-color: #6C8E6B;
         width: 100%;
@@ -23,6 +22,7 @@
 
     .header-container img {
         width: 200px;
+        object-fit: contain;
     }
 
     .header-container nav {
@@ -42,27 +42,26 @@
         text-decoration: underline;
     }
 
+    body {
+        background-color: #EDE5D0;
+    }
+
     h2 {
         font-family: "Jaini Purva";
         font-size: 45px;
         line-height: 1.1;
     }
 
-    /* BACKGROUND */
-    body {
-        background-color: #EDE5D0;
-    }
-
     .notebook-scroll {
         width: 100%;
         display: flex;
-        justify-content: center;   
-        overflow-x: auto;          
+        justify-content: center;
+        overflow-x: auto;
         overflow-y: hidden;
         padding-bottom: 20px;
     }
 
-    /* Estilos del scrollbar */
+    /* Scrollbar de manera bonita */
     .notebook-scroll::-webkit-scrollbar {
         height: 8px;
     }
@@ -71,18 +70,17 @@
         border-radius: 10px;
     }
 
-    /* Libreta principal */
+    /* LIBRETA */
     .notebook-wrapper {
         position: relative;
         width: 980px;
-        min-width: 980px; 
+        min-width: 980px;
         height: 750px;
         display: flex;
         justify-content: center;
         align-items: center;
     }
 
-    /* CAPAS DE PORTADA */
     .cover-page {
         position: absolute;
         height: 700px;
@@ -108,7 +106,6 @@
         z-index: 3;
     }
 
-    /* Página principal */
     #cover-top {
         width: 860px;
         background: #F6F1E7;
@@ -118,14 +115,14 @@
         align-items: center;
     }
 
-    /* Interior */
+    /* Interior de la libreta */
     .pages-inside {
         display: flex;
         width: 100%;
         height: 100%;
     }
 
-    /* PÁGINA IZQUIERDA */
+    /* Página izquierda */
     .page-left {
         width: 50%;
         background: #F6F1E7;
@@ -159,7 +156,7 @@
         z-index: 2;
     }
 
-    /* SCRAPBOOK IZQUIERDA */
+    /* Contenido página izquierda */
     .page-left-content {
         width: 100%;
         padding: 20px 30px 30px 30px;
@@ -173,20 +170,18 @@
         height: auto;
     }
 
-    /* PÁGINA DERECHA */
+    /* Página derecha */
     .page-right {
         width: 50%;
         background: #F6F1E7;
         border-top-right-radius: 12px;
         border-bottom-right-radius: 12px;
         box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-
-        overflow: hidden; 
+        overflow: hidden;
     }
 
     .right-image-wrapper {
@@ -203,8 +198,8 @@
         border-radius: 6px;
     }
 
-    /* TARJETA GRANDE */
-    .start-section {
+    /* TARJETAS */
+    .empezar-section {
         max-width: 980px;
         margin: 50px auto;
         background: #F6F1E7;
@@ -214,8 +209,8 @@
         overflow: hidden;
     }
 
-    /* Header interior */
-    .start-header {
+    /* Header de la tarjeta */
+    .empezar-header {
         width: 100%;
         background: #B86954;
         padding: 20px 0;
@@ -224,19 +219,19 @@
         border-top-right-radius: 20px;
     }
 
-    .start-header h2 {
+    .empezar-header h2 {
         font-family: "Londrina Solid";
         font-size: 34px;
         color: white;
         margin: 0;
     }
 
-    .start-content {
+    .empezar-content{
         padding: 40px 30px 60px 30px;
     }
 
-    /* MINI-TARJETAS */
-    .start-card {
+    /* TARJETAS PEQUEÑAS */
+    .mini-card {
         width: 300px;
         min-height: 250px;
         background: #F8EBD1 !important;
@@ -251,25 +246,25 @@
         transition: transform .25s ease, box-shadow .25s ease;
     }
 
-    .start-card:hover {
+    .mini-card:hover {
         transform: translateY(-6px);
         box-shadow: 6px 6px 20px rgba(0,0,0,0.2);
     }
 
-    .start-card img {
+    .mini-card img {
         width: 100%;
         height: 200px;
         object-fit: contain;
         margin-top: 30px;
     }
 
-    .start-card .card-title {
+    .mini-card .card-title {
         font-family: "Londrina Solid";
         font-size: 26px;
         margin-top: 10px;
     }
 
-    /* Washi tape de encima de los post-its */
+    /* Washi tape de encima de las mini-tarjetas */
     .washitape {
         width: 150px;
         height: 40px;
@@ -281,7 +276,7 @@
         border-bottom: 3px solid rgba(0,0,0,0.08);
     }
 
-    /* MENÚ RESPONSIVE */
+    /* MENÚ HAMBURGUESA */
     .menu-icon {
         display: none;
         cursor: pointer;
@@ -292,40 +287,54 @@
         height: auto;
     }
 
-    /* Menú de arriba para que sea responsive */
+    /* Menú deslizante, para hacer la web responsive */
     .mobile-menu {
-        position: fixed;       
+        position: fixed;
         top: 0;
         left: 0;
         width: 100%;
-        height: 100vh;        
+        height: 100vh;
         background-color: #6C8E6B;
-        padding: 40px 20px;
-        display: none;
+        padding: 90px 20px 40px 20px;
+        display: flex;
         flex-direction: column;
         gap: 30px;
-        z-index: 10;        
-        transform: translateX(-100%); 
-        transition: transform 0.4s ease;
+        z-index: 10;
+        transform: translateX(-100%);
+        opacity: 0;
+        /* Para que el usuario no pueda clicar nada cuando el menú está puesto */
+        pointer-events: none;
+        transition: transform 0.4s ease, opacity 0.3s ease;
     }
 
-    /* Cuando se abre */
     .mobile-menu.show {
-        display: flex;
-        transform: translateX(0);  
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
     }
 
-    /* Botón de cerrar */
+    /* Botón de cerrar el menú hamburguesa */
     .close-btn {
-        align-self: flex-end;
+        position: absolute;
+        top: 25px;
+        right: 20px;
         background: none;
         border: none;
-        font-size: 35px;
-        color: white;
+        padding: 0;
         cursor: pointer;
+
+        width: 35px;
+        height: 35px;
+        z-index: 20;
     }
 
-    /* Enlaces del menú */
+    .close-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* Enlaces dentro del menú hamburguesa */
     .mobile-menu a {
         font-size: 28px;
         font-family: "Londrina Solid";
@@ -339,13 +348,10 @@
     }
 
     @media (max-width: 900px) {
-
-        /* Se oculta el menú normal */
         .header-container nav {
             display: none;
         }
 
-        /* Se muestra el icono hamburguesa */
         .menu-icon {
             display: block;
         }
@@ -359,23 +365,21 @@
             transform-origin: top left;
         }
 
-        .start-card {
-            margin-bottom: 60px;  
+        .mini-card {
+            margin-bottom: 60px;
         }
 
-        /* Ajustamos padding interior de la sección */
-        .start-content {
+        .empezar-content {
             padding-top: 30px;
             padding-bottom: 40px;
         }
 
         .row.g-6 {
-            row-gap: 30px;        
+            row-gap: 30px;
         }
     }
 
     @media (max-width: 430px) {
-
         .header-container {
             flex-direction: column;
             gap: 20px;
