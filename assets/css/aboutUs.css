@@ -120,7 +120,7 @@ body {
     color: #FFFFFF;
     padding: 15px 20px;
     text-align: center;
-    font-size: 32px;
+    font-size: 20px;
     margin-bottom: 20px;
     background-color: #B86954;
     border-radius: 10px;
@@ -152,6 +152,165 @@ body {
     vertical-align: middle;
     margin-left: 5px;
 }
+
+/*----------MISSION VISION---------*/
+
+.content .mission-vision-card {
+    width: 90%;
+    max-width: 500px;
+    background-color: #EFE2C2;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 100px;
+    box-shadow: grey 2px 2px 10px;
+}
+
+.content .header-mission-vision-card {
+    font-family: "Londrina Solid", sans-serif;
+    color: #FFFFFF;
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+    background-color: #B86954;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    margin-top: 0px;
+}
+
+.content .body-mission-vision-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    gap: 20px;
+}
+
+.content .mission-card,
+.content .vision-card {
+    font-family: "Londrina Solid", sans-serif;
+    background-color: #F6F1E7;
+    border-radius: 15px;
+    padding: 0;
+    /* CHANGED: Removed padding here so the header hits the edge */
+    box-shadow: grey 1px 1px 5px;
+    text-align: center;
+    overflow: hidden;
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    /* ADDED: Helps organize the header and text vertically */
+    flex-direction: column;
+    /* ADDED: Stacks header and text */
+}
+
+.content .mission-title,
+.content .vision-title {
+    background-color: #6C8E6B;
+    color: white;
+    font-size: 28px;
+    margin: 0;
+    border-radius: 15px;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: grey 1px 1px 5px;
+}
+
+.content .mission-text,
+.content .vision-text {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #333333;
+    text-align: center;
+    padding: 25px;
+}
+
+/*----------OUR TEAM--------*/
+.content .our-team-card {
+    width: 90%;
+    max-width: 500px;
+    background-color: #EFE2C2;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 100px;
+    box-shadow: grey 2px 2px 10px;
+}
+
+.content .header-our-team-card {
+    font-family: "Londrina Solid", sans-serif;
+    color: #FFFFFF;
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+    background-color: #B86954;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    margin-top: 0px;
+}
+
+.content .body-our-team-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    flex-direction: column;
+}
+
+.content .text-our-team-card {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #333333;
+    font-family: "Londrina Solid", sans-serif;
+    background-color: #F6F1E7;
+    border-radius: 10px;
+    text-align: justify;
+    padding: 20px;
+}
+
+
+
+.content .team-members-cards{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 15px 15px;
+}
+
+.content .member-card{
+    background-color: #EFE2C2;
+    border-radius: 10px;
+    box-shadow: grey 2px 2px 5px;
+    margin: 15px 15px;
+    width: 200px;
+    text-align: center;
+    padding-bottom: 15px;
+    display: flex;
+    flex-direction: row;
+}
+
+.content .member-card > img{
+    width: 100px;
+    height: 100px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    justify-content: center;
+}
+
+.content .member-card > .member-name{
+    font-family: "Londrina Solid", sans-serif;
+    justify-items: center;
+    align-items: center;
+    display: flex;
+    font-size: 18px;
+}
+
+.content .team-members-card .member-card:hover {
+    transform: rotate3d(0, 1, 0, 180deg);
+    box-shadow: -7px 7px 0 0 #ba5b41;
+}
+/*----------RESPONSIVE---------*/
 
 @media (max-width: 430px) {
 
