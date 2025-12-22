@@ -1,3 +1,6 @@
+/* =========================================
+   1. GLOBAL RESET & BASE STYLES
+   ========================================= */
 * {
     padding: 0;
     margin: 0;
@@ -6,6 +9,30 @@
     cursor: url("../images/pluma.png"), auto;
 }
 
+/* ENABLE SMOOTH SCROLLING HERE */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #EDE5D0;
+    font-family: "Londrina Solid", sans-serif;
+}
+
+/* =========================================
+   2. SCROLL OFFSETS (Essential for Buttons)
+   ========================================= */
+/* This ensures the header doesn't cover the title when you click a button */
+#about-section,
+#mission-section,
+#team-section,
+#contact-section {
+    scroll-margin-top: 140px;
+}
+
+/* =========================================
+   3. FONT UTILITIES
+   ========================================= */
 .londrina-solid-thin {
     font-family: "Londrina Solid", sans-serif;
     font-weight: 100;
@@ -30,15 +57,13 @@
     font-style: normal;
 }
 
-
+/* =========================================
+   4. HEADER
+   ========================================= */
 header {
     background-color: #6C8E6B;
     width: 100%;
     height: 120px;
-}
-
-body {
-    background-color: #EDE5D0;
 }
 
 .header-container {
@@ -56,7 +81,7 @@ body {
 
 .header-container nav {
     display: flex;
-    gap: 70px
+    gap: 70px;
 }
 
 .header-container nav a {
@@ -70,25 +95,31 @@ body {
     transform: scale(1.1);
 }
 
-.content{
+/* =========================================
+   5. MAIN CONTENT & NAVIGATION BUTTONS
+   ========================================= */
+.content {
     margin: 80px;
     justify-items: center;
 }
 
-.content .Título h1{
+.content .Título h1 {
     font-size: 70px;
     font-family: "Londrina Solid", sans-serif;
 }
 
-
-.content .NavAU{
+.content .NavAU {
     margin-top: 40px;
     display: flex;
     gap: 30px;
 }
 
+/* Removes blue underline from the anchor tags wrapping the buttons */
+.NavAU a {
+    text-decoration: none;
+}
 
-.NavAU button{
+.NavAU button {
     background-color: #B86954;
     border: none;
     border-radius: 20px;
@@ -100,12 +131,17 @@ body {
     box-shadow: grey 2px 2px 5px;
 }
 
-.content .NavAU button:hover{
+.content .NavAU button:hover {
     background-color: #A0523D;
     transform: scale(1.05);
 }
 
-.content .presentation-card {
+/* =========================================
+   6. REUSABLE COMPONENT CLASSES (Cards)
+   ========================================= */
+
+/* The Main Beige Container */
+.content .info-card {
     width: 90%;
     max-width: 500px;
     background-color: #EFE2C2;
@@ -115,8 +151,8 @@ body {
     box-shadow: grey 2px 2px 10px;
 }
 
-.content .header-presentation-card {
-    font-family: "Londrina Solid", sans-serif;
+/* The Red Header inside the card */
+.content .card-header {
     color: #FFFFFF;
     padding: 15px 20px;
     text-align: center;
@@ -125,83 +161,52 @@ body {
     background-color: #B86954;
     border-radius: 10px;
     letter-spacing: 0.5px;
-    margin-top: 0px;
 }
 
-.content .body-presentation-card {
+/* The Body Wrapper */
+.content .card-body {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 25px;
-
 }
 
-.content .text-presentation-card {
+/* Utilities */
+.flex-col {
+    flex-direction: column;
+}
+
+.gap-20 {
+    gap: 20px;
+}
+
+/* The Light Beige Text Box */
+.content .text-box {
     font-size: 20px;
     line-height: 1.6;
-    color: #333333;
-    font-family: "Londrina Solid", sans-serif;
     background-color: #F6F1E7;
     border-radius: 10px;
     text-align: justify;
     padding: 20px;
+    width: 100%;
 }
 
-.content .emoji {
-    font-size: 1.3rem;
-    vertical-align: middle;
-    margin-left: 5px;
-}
+/* =========================================
+   7. SPECIFIC SECTION STYLES
+   ========================================= */
 
-/*----------MISSION VISION---------*/
-
-.content .mission-vision-card {
-    width: 90%;
-    max-width: 500px;
-    background-color: #EFE2C2;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-top: 100px;
-    box-shadow: grey 2px 2px 10px;
-}
-
-.content .header-mission-vision-card {
-    font-family: "Londrina Solid", sans-serif;
-    color: #FFFFFF;
-    padding: 15px 20px;
-    text-align: center;
-    font-size: 20px;
-    margin-bottom: 20px;
-    background-color: #B86954;
-    border-radius: 10px;
-    letter-spacing: 0.5px;
-    margin-top: 0px;
-}
-
-.content .body-mission-vision-card {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    gap: 20px;
-}
-
+/* Mission & Vision Specifics */
 .content .mission-card,
 .content .vision-card {
-    font-family: "Londrina Solid", sans-serif;
     background-color: #F6F1E7;
     border-radius: 15px;
-    padding: 0;
-    /* CHANGED: Removed padding here so the header hits the edge */
     box-shadow: grey 1px 1px 5px;
     text-align: center;
     overflow: hidden;
     width: 90%;
     max-width: 500px;
     display: flex;
-    /* ADDED: Helps organize the header and text vertically */
     flex-direction: column;
-    /* ADDED: Stacks header and text */
 }
 
 .content .mission-title,
@@ -209,11 +214,7 @@ body {
     background-color: #6C8E6B;
     color: white;
     font-size: 28px;
-    margin: 0;
-    border-radius: 15px;
     padding: 20px;
-    width: 100%;
-    box-sizing: border-box;
     box-shadow: grey 1px 1px 5px;
 }
 
@@ -221,110 +222,119 @@ body {
 .content .vision-text {
     font-size: 20px;
     line-height: 1.5;
-    color: #333333;
-    text-align: center;
     padding: 25px;
 }
 
-/*----------OUR TEAM--------*/
-.content .our-team-card {
-    width: 90%;
-    max-width: 500px;
-    background-color: #EFE2C2;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-top: 100px;
-    box-shadow: grey 2px 2px 10px;
-}
-
-.content .header-our-team-card {
-    font-family: "Londrina Solid", sans-serif;
-    color: #FFFFFF;
-    padding: 15px 20px;
-    text-align: center;
-    font-size: 20px;
-    margin-bottom: 20px;
-    background-color: #B86954;
-    border-radius: 10px;
-    letter-spacing: 0.5px;
-    margin-top: 0px;
-}
-
-.content .body-our-team-card {
+/* Team Members Specifics */
+.content .team-members-wrapper {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
     flex-direction: column;
-}
-
-.content .text-our-team-card {
-    font-size: 20px;
-    line-height: 1.6;
-    color: #333333;
-    font-family: "Londrina Solid", sans-serif;
-    background-color: #F6F1E7;
-    border-radius: 10px;
-    text-align: justify;
-    padding: 20px;
-}
-
-
-
-.content .team-members-cards{
-    display: flex;
-    flex-direction: row;
     align-items: center;
-    margin: 15px 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
 }
 
-.content .member-card{
+.content .member-card {
     background-color: #EFE2C2;
     border-radius: 10px;
     box-shadow: grey 2px 2px 5px;
-    margin: 15px 15px;
-    width: 200px;
+    width: 300px;
     text-align: center;
     padding-bottom: 15px;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    align-items: center;
 }
 
-.content .member-card > img{
+.content .member-card>img {
+    display: flex;
     width: 100px;
     height: 100px;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
-    justify-content: center;
+    object-fit: cover;
+    flex-direction: row;
 }
 
-.content .member-card > .member-name{
-    font-family: "Londrina Solid", sans-serif;
-    justify-items: center;
-    align-items: center;
+/* Form Specifics */
+.content .form-contact-us {
+    width: 100%;
+    background-color: #F6F1E7;
+    padding: 30px 20px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.content .form-contact-us form {
     display: flex;
-    font-size: 18px;
+    flex-direction: column;
+    gap: 15px;
 }
 
-.content .team-members-card .member-card:hover {
-    transform: rotate3d(0, 1, 0, 180deg);
-    box-shadow: -7px 7px 0 0 #ba5b41;
+.content .form-contact-us input,
+.content .form-contact-us textarea {
+    background-color: #ffffff;
+    border: 5px solid #579d55;
+    padding: 10px;
+    border-radius: 10px;
+    font-family: inherit;
 }
-/*----------RESPONSIVE---------*/
 
-@media (max-width: 430px) {
+.content .form-contact-us button {
+    background-color: #6C8E6B;
+    border: 5px solid #579d55;
+    padding: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    color: #333333;
+    margin-top: 10px;
+}
 
-    .header-container {
-        flex-direction: column;
-        text-align: center;
-        gap: 20px;
-    }
+.content .form-contact-us button:hover {
+    background-color: #579d55;
+    color: white;
+}
 
-    .header-container nav {
-        flex-direction: column;
-    }
 
-    .header-container img {
-        width: 180px;
-    }
+/* =========================================
+   8. BACK TO TOP BUTTON
+   ========================================= */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #6C8E6B;
+    /* Matches your other buttons */
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    /* Ensures it sits on top of other elements */
+    opacity: 0.8;
+    /* Slightly transparent until hovered */
+    transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+    background-color: #579d55;
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* Ensure the arrow symbol renders clearly */
+.back-to-top span {
+    font-family: sans-serif;
+    /* Prevents display issues with custom fonts */
+    margin-bottom: 5px;
+    /* Visual adjustment to center the arrow */
 }
