@@ -1,5 +1,5 @@
 /* =========================================
-   1. GLOBAL RESET & BASE STYLES
+    1. GLOBAL RESET & BASE STYLES
    ========================================= */
 * {
     padding: 0;
@@ -9,7 +9,7 @@
     cursor: url("../images/pluma.png"), auto;
 }
 
-/* ENABLE SMOOTH SCROLLING HERE */
+
 html {
     scroll-behavior: smooth;
 }
@@ -20,9 +20,9 @@ body {
 }
 
 /* =========================================
-   2. SCROLL OFFSETS (Essential for Buttons)
+    2. SCROLL OFFSETS 
    ========================================= */
-/* This ensures the header doesn't cover the title when you click a button */
+
 #about-section,
 #mission-section,
 #team-section,
@@ -31,7 +31,7 @@ body {
 }
 
 /* =========================================
-   3. FONT UTILITIES
+    3. FONT UTILITIES
    ========================================= */
 .londrina-solid-thin {
     font-family: "Londrina Solid", sans-serif;
@@ -58,7 +58,7 @@ body {
 }
 
 /* =========================================
-   4. HEADER
+    4. HEADER
    ========================================= */
 header {
     background-color: #6C8E6B;
@@ -96,7 +96,7 @@ header {
 }
 
 /* =========================================
-   5. MAIN CONTENT & NAVIGATION BUTTONS
+    5. MAIN CONTENT & NAVIGATION BUTTONS
    ========================================= */
 .content {
     margin: 80px;
@@ -114,7 +114,7 @@ header {
     gap: 30px;
 }
 
-/* Removes blue underline from the anchor tags wrapping the buttons */
+
 .NavAU a {
     text-decoration: none;
 }
@@ -137,10 +137,10 @@ header {
 }
 
 /* =========================================
-   6. REUSABLE COMPONENT CLASSES (Cards)
+    6. REUSABLE COMPONENT CLASSES (Cards)
    ========================================= */
 
-/* The Main Beige Container */
+
 .content .info-card {
     width: 90%;
     max-width: 500px;
@@ -151,7 +151,7 @@ header {
     box-shadow: grey 2px 2px 10px;
 }
 
-/* The Red Header inside the card */
+
 .content .card-header {
     color: #FFFFFF;
     padding: 15px 20px;
@@ -163,7 +163,7 @@ header {
     letter-spacing: 0.5px;
 }
 
-/* The Body Wrapper */
+
 .content .card-body {
     display: flex;
     justify-content: center;
@@ -171,7 +171,7 @@ header {
     padding: 25px;
 }
 
-/* Utilities */
+
 .flex-col {
     flex-direction: column;
 }
@@ -180,7 +180,6 @@ header {
     gap: 20px;
 }
 
-/* The Light Beige Text Box */
 .content .text-box {
     font-size: 20px;
     line-height: 1.6;
@@ -192,7 +191,7 @@ header {
 }
 
 /* =========================================
-   7. SPECIFIC SECTION STYLES
+    7. SPECIFIC SECTION STYLES
    ========================================= */
 
 /* Mission & Vision Specifics */
@@ -225,7 +224,7 @@ header {
     padding: 25px;
 }
 
-/* Team Members Specifics */
+
 .content .team-members-wrapper {
     display: flex;
     flex-direction: column;
@@ -258,7 +257,7 @@ header {
     flex-direction: row;
 }
 
-/* Form Specifics */
+
 .content .form-contact-us {
     width: 100%;
     background-color: #F6F1E7;
@@ -300,14 +299,13 @@ header {
 
 
 /* =========================================
-   8. BACK TO TOP BUTTON
+    8. BACK TO TOP BUTTON
    ========================================= */
 .back-to-top {
     position: fixed;
     bottom: 30px;
     right: 30px;
     background-color: #6C8E6B;
-    /* Matches your other buttons */
     color: white;
     width: 60px;
     height: 60px;
@@ -319,9 +317,7 @@ header {
     font-size: 30px;
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
     z-index: 1000;
-    /* Ensures it sits on top of other elements */
     opacity: 0.8;
-    /* Slightly transparent until hovered */
     transition: all 0.3s ease;
 }
 
@@ -331,10 +327,9 @@ header {
     opacity: 1;
 }
 
-/* Ensure the arrow symbol renders clearly */
+
 .back-to-top span {
     font-family: sans-serif;
-    /* Prevents display issues with custom fonts */
+
     margin-bottom: 5px;
-    /* Visual adjustment to center the arrow */
 }
