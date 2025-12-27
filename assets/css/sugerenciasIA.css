@@ -1,3 +1,4 @@
+/* --- RESET & FONTS --- */
 * {
     padding: 0;
     margin: 0;
@@ -6,39 +7,16 @@
     cursor: url("../images/pluma.png"), auto;
 }
 
-.londrina-solid-thin {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 100;
-  font-style: normal;
+body {
+    background-color: #EDE5D0;
+    font-family: "Josefin Sans", sans-serif;
 }
 
-.londrina-solid-light {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 300;
-  font-style: normal;
-}
-
-.londrina-solid-regular {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.londrina-solid-black {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 900;
-  font-style: normal;
-}
-
-
+/* --- HEADER --- */
 header {
     background-color: #6C8E6B;
     width: 100%;
     height: 120px;
-}
-
-body {
-    background-color: #EDE5D0;
 }
 
 .header-container {
@@ -56,7 +34,7 @@ body {
 
 .header-container nav {
     display: flex;
-    gap: 70px
+    gap: 70px;
 }
 
 .header-container nav a {
@@ -70,18 +48,247 @@ body {
     transform: scale(1.1);
 }
 
-.content{
+.content {
     margin: 80px;
-    justify-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.content .Título{
+.content .Título {
     font-size: 40px;
+    font-family: "Londrina Solid", sans-serif;
+    margin-bottom: 20px;
+}
+
+/* --- 3D FLIP CONTAINER SETUP --- */
+.chat-bot {
+    width: 350px;
+    /* Slightly wider for better reading */
+    height: 500px;
+    /* Taller for more chat history */
+    perspective: 1000px;
+    position: relative;
+    z-index: 10;
+}
+
+.chat-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.chat-card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- FRONT FACE --- */
+.card-front {
+    background-color: transparent;
+    z-index: 2;
+    align-items: center;
+}
+
+.bot-button {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+.bot-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bot-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* --- BACK FACE (CHAT UI) --- */
+.card-back {
+    background-color: white;
+    transform: rotateY(180deg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 4px solid #B86954;
+    justify-content: flex-start;
+    /* Align items to top */
+}
+
+/* Chat Header */
+.chat-header {
+    background-color: #B86954;
+    /* Matches card border */
+    color: white;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Londrina Solid", sans-serif;
+    font-size: 24px;
+    flex-shrink: 0;
+    /* Prevents header from shrinking */
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
     font-family: "Londrina Solid", sans-serif;
 }
 
-@media (max-width: 430px) {
+/* Chat Body (Messages Area) */
+.chat-body {
+    flex-grow: 1;
+    padding: 15px;
+    font-family: "Josefin Sans", sans-serif;
+    background-color: #f2efe9;
+    /* Slightly off-white for contrast */
+    overflow-y: auto;
+    /* Enables scrolling */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
 
+/* --- MESSAGE BUBBLES --- */
+.message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+}
+
+/* AI Message Style */
+.message.ai {
+    align-self: flex-start;
+    background-color: #ffffff;
+    color: #333;
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e0e0e0;
+}
+
+/* User Message Style */
+.message.user {
+    align-self: flex-end;
+    background-color: #B86954;
+    /* Your theme color */
+    color: white;
+    border-bottom-right-radius: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Markdown Formatting */
+.message.ai b {
+    font-weight: 700;
+    color: #B86954;
+}
+
+.message.ai ul {
+    margin: 5px 0 5px 20px;
+    padding: 0;
+}
+
+.timestamp {
+    display: block;
+    font-size: 10px;
+    margin-top: 5px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    font-size: 12px;
+    color: #888;
+    padding: 5px 15px;
+    font-style: italic;
+    background-color: #f2efe9;
+    display: none;
+}
+
+/* Chat Footer */
+.chat-footer {
+    padding: 10px;
+    width: 100%;
+    border-top: 1px solid #ddd;
+    display: flex;
+    gap: 8px;
+    background-color: white;
+    flex-shrink: 0;
+}
+
+.chat-footer input {
+    flex-grow: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px solid #ddd;
+    font-family: "Josefin Sans", sans-serif;
+    outline: none;
+}
+
+.chat-footer input:focus {
+    border-color: #B86954;
+}
+
+.chat-footer button {
+    padding: 8px 18px;
+    background-color: #B86954;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-family: "Londrina Solid", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.chat-footer button:hover {
+    background-color: #a05a46;
+}
+
+.chat-footer button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 430px) {
     .header-container {
         flex-direction: column;
         text-align: center;
@@ -90,9 +297,11 @@ body {
 
     .header-container nav {
         flex-direction: column;
+        gap: 20px;
     }
 
-    .header-container img {
-        width: 180px;
+    .chat-bot {
+        width: 90%;
+        height: 80vh;
     }
 }
