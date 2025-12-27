@@ -16,8 +16,15 @@ function showTravel(travel) {
     document.querySelector(".tituloViaje").textContent =
         `Mi viaje a ${travel.destino} - ${capitalizar(travel.pais)}`;
 
-    document.querySelector(".flag-grande").src =
-        `/assets/CountryIcons/${travel.pais}.png`;
+    const img = document.querySelector(".flag-grande");
+
+    if (travel.portada) {
+        img.src = travel.portada;          // Base64 de la portada
+    } else {
+        img.src = "../assets/images/placeholder-trip.png"; // Imagen por defecto
+    }
+
+    img.alt = `Portada de ${travel.destino}`;
 
     document.querySelector(".fechasViaje").textContent =
         `${formatDate(travel.fechaInicio)} - ${formatDate(travel.fechaFin)}`;

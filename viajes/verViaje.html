@@ -1,68 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis Viajes</title>
+    <title>Mi Viaje</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Chela+One&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Josefin+Sans:ital@0;1&family=Londrina+Solid:wght@100;300;400;900&display=swap"
         rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="/assets/css/reset.css">
-    <link rel="stylesheet" href="/assets/css/viajes/verViaje.css">
-    <script src="/assets/js/viajes/verViaje.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/viajes/verViaje.css">
+
+    <script src="../assets/js/viajes/verViaje.js" type="module"></script>
+    <script src="../assets/js/menuArriba.js" type="module"></script>
 </head>
 
 <body>
+
     <header>
-        <div class="header-container">
-            <nav>
-                <a href="/home.html">Home</a>
-                <a href="/viajes.html">Viajes</a>
-                <a href="/clima.html">Clima</a>
-                <a href="/aboutUs.html">Sobre Nosotros</a>
-                <a href="/sugerenciasIA.html">Sugerencias con IA</a>
+        <section class="header-container">
+            <!-- ICONO HAMBURGUESA (solo aparece en pantallas pequeñas) -->
+            <div id="hamburguer" class="menu-icon">
+                <img src="../assets/images/hamburger_menu.png" alt="menú hamburguesa">
+            </div>
+
+            <!-- NAV NORMAL (en tamaño móvil se oculta) -->
+            <nav id="mainNav">
+                <a href="../home.html">Home</a>
+                <a href="../viajes.html">Viajes</a>
+                <a href="../clima.html">Clima</a>
+                <a href="../aboutUs.html">Sobre Nosotros</a>
+                <a href="../sugerenciasIA.html">Sugerencias con IA</a>
             </nav>
 
-            <img src="/assets/images/SalmenTravelLogo.png" alt="Logo de salmen travel">
-        </div>
+            <img src="../assets/images/SalmenTravelLogo.png" alt="Logo de salmen travel">
+        </section>
+
+        <!-- MENÚ DESPLEGABLE MÓVIL -->
+        <section id="menu" class="mobile-menu">
+            <button id="closeMenuButton" class="close-btn">
+                <img src="../assets/images/x_cerrar_menu.png" alt="Cerrar menú">
+            </button>
+
+            <a href="../home.html">Home</a>
+            <a href="../viajes.html">Viajes</a>
+            <a href="../clima.html">Clima</a>
+            <a href="../aboutUs.html">Sobre Nosotros</a>
+            <a href="../sugerenciasIA.html">Sugerencias con IA</a>
+        </section>
     </header>
 
-    <main>
-        <div class="contenido">
-            <a href="/viajes.html" class="volver">
-                <img src="/assets/images/back_2099238.png" alt="Volver atrás"> Volver a tus viajes
+    <main class="py-5">
+        <div class="container">
+
+            <a href="../viajes.html" class="volver mb-4 d-inline-flex align-items-center gap-2">
+                <img src="../assets/images/back_2099238.png" alt="">
+                Volver a tus viajes
             </a>
 
-            <section class="tarjetaViaje">
-                <section class="tarjetaTitulo">
-                    <img class="flag-grande" />
-                    <h1 class="tituloViaje"></h1>
-                </section>
+            <section class="tarjetaViaje p-4">
 
-                <div class="fechasViaje"></div>
 
-                <section class="actividades">
-                    <h2>Actividades en <span class="ciudad"></span></h2>
+                <section class="tarjetaTitulo row align-items-center g-4 mb-4">
+                    <div class="col-12 col-md-auto d-flex justify-content-center">
+                        <img class="flag-grande">
+                    </div>
 
-                    <div class="contenidoActividades">
-                        <p class="empty-text">
-                            Aún no hay actividades para este viaje
-                        </p>
+                    <div class="col-12 col-md">
+                        <h1 class="tituloViaje mb-3">Mi viaje a París - Francia</h1>
+                    </div>
+
+                    <div class="col-12 d-flex justify-content-center">
+                        <div class="fechasViaje"></div>
                     </div>
                 </section>
 
-                <div class="accionesFinales">
-                    <button class="editar"> <img src="/assets/images/pen.png" alt="Editar"> Editar viaje</button>
-                    <button class="eliminar"><img src="/assets/images/trash.png" alt="Eliminar"> Eliminar viaje</button>
+                <section class="container-fluid actividades-section">
+
+                    <div class="actividades-header text-center">
+                        <h2>Actividades en <span class="ciudad"></span></h2>
+                    </div>
+                </section>
+
+                <div class="accionesFinales d-flex flex-column flex-md-row justify-content-center gap-3 mt-4">
+                    <button class="editar">
+                        <img src="../assets/images/pen.png" alt="">
+                        Editar viaje
+                    </button>
+                    <button class="eliminar">
+                        <img src="../assets/images/trash.png" alt="">
+                        Eliminar viaje
+                    </button>
                 </div>
+
             </section>
+
         </div>
     </main>
+
 </body>
 
 </html>
