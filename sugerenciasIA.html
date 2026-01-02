@@ -19,21 +19,44 @@
     <link rel="stylesheet" href="./assets/css/home.css">
     <link rel="stylesheet" href="./assets/css/menu.css">
     <link rel="stylesheet" href="./assets/css/sugerenciasIA.css">
+
     <script src="assets/js/menuArriba.js" type="module"></script>
 </head>
 
 <body>
     <header>
-        <div class="header-container">
-            <nav>
+        <section class="header-container">
+
+            <!-- ICONO HAMBURGUESA (solo aparece en pantallas pequeñas) -->
+            <div id="hamburguer" class="menu-icon">
+                <img src="assets/images/hamburger_menu.png" alt="menú hamburguesa">
+            </div>
+
+            <!-- NAV NORMAL (en tamaño móvil se oculta) -->
+            <nav id="mainNav">
                 <a href="home.html">Home</a>
                 <a href="viajes.html">Viajes</a>
                 <a href="clima.html">Clima</a>
                 <a href="aboutUs.html">Sobre Nosotros</a>
                 <a href="sugerenciasIA.html">Sugerencias con IA</a>
             </nav>
+
             <img src="assets/images/SalmenTravelLogo.png" alt="Logo de salmen travel">
-        </div>
+        </section>
+
+        <!-- MENÚ DESPLEGABLE MÓVIL -->
+        <section id="menu" class="mobile-menu">
+
+            <button id="closeMenuButton" class="close-btn">
+                <img src="assets/images/x_cerrar_menu.png" alt="Cerrar menú">
+            </button>
+
+            <a href="home.html">Home</a>
+            <a href="viajes.html">Viajes</a>
+            <a href="clima.html">Clima</a>
+            <a href="aboutUs.html">Sobre Nosotros</a>
+            <a href="sugerenciasIA.html">Sugerencias con IA</a>
+        </section>
     </header>
 
     <main>
