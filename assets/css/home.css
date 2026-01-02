@@ -1,4 +1,5 @@
-    * {
+
+* {
         padding: 0;
         margin: 0;
         box-sizing: border-box;
@@ -8,6 +9,126 @@
 
     body {
         background-color: #EDE5D0;
+    }
+
+    header {
+        background-color: #6C8E6B;
+        width: 100%;
+        height: 120px;
+    }
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    cursor: url("../images/pluma.png"), auto;
+}
+
+.londrina-solid-thin {
+  font-family: "Londrina Solid", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.londrina-solid-light {
+  font-family: "Londrina Solid", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.londrina-solid-regular {
+  font-family: "Londrina Solid", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.londrina-solid-black {
+  font-family: "Londrina Solid", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+
+header {
+    background-color: #6C8E6B;
+    width: 100%;
+    height: 120px;
+}
+
+.header-container {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+}
+
+.header-container img {
+    width: 200px;
+    object-fit: contain;
+}
+
+.header-container nav {
+    display: flex;
+    gap: 70px
+}
+
+.header-container nav a {
+    font-size: 36px;
+    text-decoration: none;
+    color: white;
+    font-family: "Londrina Solid", sans-serif;
+}
+
+.header-container nav a:hover{
+  transform:scale(1.06);
+  text-decoration:underline;
+}
+
+body {
+    background-color: #EDE5D0;
+}
+
+.content{
+    margin: 80px;
+    justify-items: center;
+}
+
+.content .Título{
+    font-size: 40px;
+    font-family: "Londrina Solid", sans-serif;
+}
+
+@media (max-width: 430px) 
+    .header-container {
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 40px;
+    }
+
+    .header-container img {
+        width: 200px;
+        object-fit: contain;
+    }
+
+    .header-container nav {
+        display: flex;
+        gap: 70px;
+    }
+
+    .header-container nav a {
+        font-size: 36px;
+        text-decoration: none;
+        color: white;
+        font-family: "Londrina Solid";
+    }
+
+    .header-container nav a:hover {
+        transform: scale(1.06);
+        text-decoration: underline;
     }
 
     h2 {
@@ -185,6 +306,96 @@
         border-top-right-radius: 20px;
     }
 
+        flex-direction: column;
+        padding: 0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .page-left-header {
+        position: relative;
+        width: 100%;
+        margin-bottom: 70px;
+    }
+
+    .title-banner {
+        width: 90%;
+        height: 100px;
+        background: #EEDDBC;
+        box-shadow: 0 4px 5px rgba(0,0,0,0.15);
+    }
+
+    .page-title {
+        position: absolute;
+        left: 25px;
+        top: 50px;
+        line-height: 1.15;
+        text-align: center;
+        z-index: 2;
+    }
+
+    /* Contenido página izquierda */
+    .page-left-content {
+        width: 100%;
+        padding: 20px 30px 30px 30px;
+        display: flex;
+        justify-content: center;
+    }
+
+    #imagen_cuaderno {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+    }
+
+    /* Página derecha */
+    .page-right {
+        width: 50%;
+        background: #F6F1E7;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        overflow: hidden;
+    }
+
+    .right-image-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 5px;
+    }
+
+    .right-image-wrapper img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 6px;
+    }
+
+    /* TARJETAS */
+    .empezar-section {
+        max-width: 980px;
+        margin: 50px auto;
+        background: #F6F1E7;
+        border-radius: 20px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* Header tarjetas */
+    .empezar-header {
+        width: 100%;
+        background: #B86954;
+        padding: 20px 0;
+        text-align: center;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+    }
+
     .empezar-header h2 {
         font-family: "Londrina Solid";
         font-size: 34px;
@@ -216,6 +427,32 @@
         transform: translateY(-6px);
         box-shadow: 6px 6px 20px rgba(0,0,0,0.2);
     }
+
+    .mini-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: contain;
+        margin-top: 30px;
+    }
+
+    .mini-card .card-title {
+        font-family: "Londrina Solid";
+        font-size: 26px;
+        margin-top: 10px;
+    }
+
+    /* Washi tape */
+    .washitape {
+        width: 150px;
+        height: 40px;
+        background: #B86954;
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-bottom: 3px solid rgba(0,0,0,0.08);
+    }
+
 
     .mini-card img {
         width: 100%;
