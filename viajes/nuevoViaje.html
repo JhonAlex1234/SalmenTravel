@@ -8,6 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/SalmenTravelLogoNaranja.png">
     <link
         href="https://fonts.googleapis.com/css2?family=Chela+One&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Josefin+Sans:ital@0;1&family=Londrina+Solid:wght@100;300;400;900&display=swap"
         rel="stylesheet">
@@ -107,8 +108,10 @@
                                             placeholder="Ciudad o lugar (ej. Madrid)" required />
 
                                         <label for="paisDestino" class="label">¿De qué país?</label>
-                                        <input type="text" id="paisDestino" class="text" placeholder="País (ej. España)"
-                                            required />
+                                        <select id="paisDestino" class="text" disabled required>
+                                            <option value="">Selecciona un país</option>
+                                        </select>
+
                                     </div>
 
                                     <img class="plane" src="/assets/images/plane.png" alt="sello avión">

@@ -19,6 +19,12 @@ function deleteTravel(id) {
   showTravels();
 }
 
+function weatherTravel(id) {
+  let viajes = getTravels();
+  viajes = viajes.filter((v) => v.id !== id);
+
+}
+
 function showParticularTravel(id) {
   localStorage.setItem("viajeSeleccionado", id);
   window.location.href = "viajes/verViaje.html";
@@ -82,23 +88,44 @@ function createTravelRow(travel) {
   const acciones = document.createElement("div");
   acciones.className = "acciones";
 
+  const weatherBtn = createActionButton("btn-weather", "assets/images/weather.svg", "Clima");
   const editBtn = createActionButton("btn-edit", "assets/images/pen.png", "Editar");
   const deleteBtn = createActionButton("btn-delete", "assets/images/trash.png", "Eliminar");
 
-  // Listeners
+  // Click fila -> ver viaje
   travelBox.addEventListener("click", () => showParticularTravel(travel.id));
 
+  // Click clima -> clima-detalle
+  weatherBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+
+    localStorage.setItem(
+      "destinoClima",
+      JSON.stringify({
+        ciudad: travel.destino,
+        pais: travel.pais,
+        lat: travel.lat,
+        lon: travel.lon
+      })
+    );
+
+    window.location.href = "clima-detalle.html";
+  });
+
+  // Click delete/edit
   deleteBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     deleteTravel(travel.id);
   });
 
-  editBtn?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        editTravel(travel.id);
-    });
+  editBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    editTravel(travel.id);
+  });
 
-  acciones.append(editBtn, deleteBtn);
+  // IMPORTANTÍSIMO: añadir los 3 botones
+  acciones.append(weatherBtn, editBtn, deleteBtn);
+
 
   // Montaje final
   travelBox.append(destino, inicio, fin, acciones);

@@ -297,12 +297,14 @@ h1 {
 }
 
 #form1right {
-    justify-content: center;
     gap: 100px;
+    justify-content: flex-start;
+    padding-top: 101px;
 }
 
 #form2right {
-    justify-content: center;
+    justify-content: flex-start;
+    padding-top: 104px;
 }
 
 

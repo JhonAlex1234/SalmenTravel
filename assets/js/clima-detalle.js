@@ -1,12 +1,11 @@
 // Se coge una api_key generada en la web del tiempo y se pone como constante en el código.
 const API_KEY = "fde5b67aba20a2fc496754068b88aaf3";
-const ciudad = "Madrid"; // luego será dinámica
 
 // Como OpenWeather devuelve códigos de icono, se ha decidido asignarlos a cada uno
 // de los iconos creados para seguir la temática de la web de SalmenTravel+.
 const ICON_MAP = {
     "01d": "sol.png",
-    "01n": "luna.png",
+    "01n": "sol.png",
     "02d": "sol_nubes.png",
     "02n": "sol_nubes.png",
     "03d": "nubes.png",
@@ -23,29 +22,37 @@ const ICON_MAP = {
     "13n": "nieve.png"
 };
 
-// Se llama a la función de "obtenerCoordenadas", ya que para llamar a la API del clima,
-// se necesita la latitud y longitud del lugar donde quiera ir el usuario, por lo que la
-// API a la que se llama en esta función devuelve ambas variables.
-obtenerCoordenadas(ciudad);
+// ===============================
+// DESTINO SELECCIONADO
+// ===============================
+const destinoGuardado = JSON.parse(
+    localStorage.getItem("destinoClima")
+);
 
-// Esta función se encarga de conseguir las coordenadas de la ciudad a la que el usuario desea ir,
-// haciendo fetch de la API correspondiente.
-function obtenerCoordenadas(ciudad) {
-  fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${ciudad}&limit=1&appid=${API_KEY}`)
-    .then(res => res.json())
-    .then(data => {
-      if (!data.length) return;
-
-      const { lat, lon } = data[0];
-      obtenerClimaHoy(lat, lon);
-      obtenerProximosDias(lat, lon);
-    })
-    .catch(console.error);
+if (!destinoGuardado) {
+    // Seguridad por si alguien entra directo a la página
+    window.location.href = "clima.html";
 }
 
-/*************************************
- * CLIMA DE HOY
- *************************************/
+const { ciudad, pais, lat, lon } = destinoGuardado;
+
+console.log(destinoGuardado);
+
+// MOSTRAR NOMBRE DEL LUGAR 
+const ciudadTitulo = document.querySelector(".ciudad-nombre");
+if (ciudadTitulo) {
+    ciudadTitulo.textContent = `${ciudad}, ${pais}`;
+}
+
+// USAR COORDENADAS YA VALIDAS
+if (lat && lon) {
+    obtenerClimaHoy(lat, lon);
+    obtenerProximosDias(lat, lon);
+}
+
+// ===============================
+// CLIMA DE HOY
+// ===============================
 function obtenerClimaHoy(lat, lon) {
     fetch(
         `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&lang=es&appid=${API_KEY}`
@@ -85,16 +92,16 @@ function pintarClimaHoy(data) {
     fecha.textContent = capitalizar(fechaFormateada);
 }
 
-/*************************************
- * PRÓXIMOS DÍAS 
- *************************************/
+// ===============================
+// PRÓXIMOS DÍAS
+// ===============================
 function obtenerProximosDias(lat, lon) {
-  fetch(
-    `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&lang=es&appid=${API_KEY}`
-  )
-    .then(res => res.json())
-    .then(pintarProximosDias)
-    .catch(console.error);
+    fetch(
+        `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&lang=es&appid=${API_KEY}`
+    )
+        .then(res => res.json())
+        .then(pintarProximosDias)
+        .catch(console.error);
 }
 
 function pintarProximosDias(data) {
@@ -145,7 +152,7 @@ function pintarProximosDias(data) {
         img.src = `assets/images/iconos/${iconFile}`;
         img.alt = descripcion;
 
-        // ESTADO DEL CIELO
+        // ESTADO
         const estado = document.createElement("p");
         estado.classList.add("dia-estado");
         estado.textContent = capitalizar(descripcion);
@@ -153,7 +160,7 @@ function pintarProximosDias(data) {
         // TEMPERATURA
         const temp = document.createElement("p");
         temp.classList.add("dia-temp");
-        temp.textContent = `${Math.round(dia.main.temp_min)}° -  ${Math.round(dia.main.temp_max)}°`;
+        temp.textContent = `${Math.round(dia.main.temp_min)}° - ${Math.round(dia.main.temp_max)}°`;
 
         // ENSAMBLAR
         inner.appendChild(img);
@@ -168,5 +175,5 @@ function pintarProximosDias(data) {
 
 // Función que se usa para hacer que la primera letra de un string esté en mayúscula.
 function capitalizar(texto) {
-  return texto.charAt(0).toUpperCase() + texto.slice(1);
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
 }

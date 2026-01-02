@@ -241,11 +241,12 @@ body {
   font-size: 1px;
   padding: 10px;
   opacity: 0.3;
+  scale: 4.0;
   transition: opacity 0.2s ease;
 }
 
 .acciones button:hover {
-  scale: 1.1;
+  scale: 4.1;
   opacity: 1;
 }
 

@@ -21,7 +21,7 @@
         margin: 60px auto 80px auto;
         background: #EFE2C2;
         border-radius: 20px;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
         overflow: hidden;
     }
 
@@ -54,7 +54,7 @@
         margin: 30px auto 0 auto;
         background: #EFE2C2;
         border-radius: 20px;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
     }
 
     .empty-clima-content {
@@ -83,13 +83,13 @@
         font-size: 28px;
         border-radius: 14px;
         text-decoration: none;
-        box-shadow: 4px 4px 12px rgba(0,0,0,0.15);
+        box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.15);
         transition: transform .25s ease, box-shadow .25s ease;
     }
 
     .boton-clima:hover {
         transform: translateY(-4px);
-        box-shadow: 6px 6px 18px rgba(0,0,0,0.2);
+        box-shadow: 6px 6px 18px rgba(0, 0, 0, 0.2);
     }
 
     /* ---------------------------------- */
@@ -117,7 +117,7 @@
 
     .viaje-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
     }
 
     .viaje-card-inner {
@@ -150,12 +150,12 @@
         align-items: center;
         gap: 60px;
         margin-top: 30px;
-        padding: 5px 100px; 
+        padding: 5px 100px;
     }
 
     .viaje-flag {
-        width: 32px;
-        height: 32px;
+        width: 60px;
+        height: 60px;
         border-radius: 50%;
         overflow: hidden;
     }

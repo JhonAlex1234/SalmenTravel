@@ -1,12 +1,30 @@
 const STORAGE_KEY = "viajes";
+const API_KEY = "fde5b67aba20a2fc496754068b88aaf3";
+let resultadosGeo = [];
 
 function getTravels() {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 }
 
 function saveTravels(travels) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(travels));
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(travels));
+        return true;
+    } catch (error) {
+        if (error.name === "QuotaExceededError") {
+            alert(
+                "No hay suficiente espacio para guardar el viaje.\n" +
+                "La imagen de portada ocupa demasiado espacio.\n\n" +
+                "Por favor, prueba con una imagen más pequeña o cambia la portada"
+            );
+        } else {
+            alert("Ha ocurrido un error inesperado al guardar el viaje");
+            console.error(error);
+        }
+        return false;
+    }
 }
+
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -25,7 +43,7 @@ const state = {
     }
 };
 
-// Date helpers
+// ====== Date helpers ======
 const pad = (n) => (n < 10 ? `0${n}` : `${n}`);
 
 const toKey = (date) =>
@@ -63,93 +81,97 @@ function getDateRange(startDate, endDate) {
     return result;
 }
 
-function normalizeUrl(url) {
-    const u = String(url || "").trim();
-    if (!u) return null;
-    // Si escriben "www.google.com" lo convertimos a https://www.google.com
-    if (/^www\./i.test(u)) return "https://" + u;
-    // Si ya trae http/https lo dejamos
-    if (/^https?:\/\//i.test(u)) return u;
-    // Si parece dominio (mdn, github, etc.), también lo convertimos
-    if (/^[\w-]+\.[\w.-]+(\/.*)?$/i.test(u)) return "https://" + u;
-    return null;
-}
-
-function linkifyToFragment(text) {
-    const frag = document.createDocumentFragment();
-    const str = String(text || "");
-
-    // Detecta http(s)://..., www...., o dominio.tld/...
-    const urlRegex = /((https?:\/\/|www\.)[^\s]+|[\w-]+\.[\w.-]+\/[^\s]*)/gi;
-
-    let lastIndex = 0;
-    let match;
-
-    while ((match = urlRegex.exec(str)) !== null) {
-        const start = match.index;
-        const raw = match[0];
-
-        if (start > lastIndex) {
-            frag.appendChild(document.createTextNode(str.slice(lastIndex, start)));
-        }
-
-        const href = normalizeUrl(raw);
-
-        if (href) {
-            const a = document.createElement("a");
-            a.href = href;
-            a.textContent = raw;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.className = "activity-link";
-            frag.appendChild(a);
-        } else {
-            frag.appendChild(document.createTextNode(raw));
-        }
-
-        lastIndex = start + raw.length;
-    }
-
-    if (lastIndex < str.length) {
-        frag.appendChild(document.createTextNode(str.slice(lastIndex)));
-    }
-
-    return frag;
-}
-
 function showStep(step) {
     state.step = step;
 
-    // Hide all steps and show current one
     $$(".step").forEach((el) => el.classList.add("hidden"));
     $$(".step-" + step).forEach((el) => el.classList.remove("hidden"));
 
     const title = document.getElementById("pageTitle");
 
-    if (step === 1) {
-        title.textContent = "Prepara tu viaje";
-    } else if (step === 2) {
-        title.textContent = "Añade actividades en tu viaje";
-    } else if (step === 3) {
-        title.textContent = "Añade tu portada";
-    }
+    if (step === 1) title.textContent = "Prepara tu viaje";
+    else if (step === 2) title.textContent = "Añade actividades en tu viaje";
+    else if (step === 3) title.textContent = "Añade tu portada";
 
     const buttonBackText = document.getElementById("buttonBackText");
-
-    if (step === 1) {
-        buttonBackText.textContent = "Volver a tus viajes";
-    } else {
-        buttonBackText.textContent = "Volver a la página anterior";
-    }
+    buttonBackText.textContent =
+        step === 1 ? "Volver a tus viajes" : "Volver a la página anterior";
 }
 
-function validateStepOne() {
+/* =====================================================
+   NUEVO: búsqueda de ciudad y relleno de países
+===================================================== */
+
+$("#destino").addEventListener("blur", buscarCiudad);
+
+async function buscarCiudad() {
+    const ciudad = $("#destino").value.trim();
+    const select = $("#paisDestino");
+
+    if (!ciudad) return;
+
+    select.innerHTML = "<option value=''>Buscando países...</option>";
+    select.disabled = true;
+
+    const res = await fetch(
+        `https://api.openweathermap.org/geo/1.0/direct?q=${ciudad}&limit=10&appid=${API_KEY}`
+    );
+
+    const data = await res.json();
+
+    if (!data.length) {
+        alert("No se ha encontrado esa ciudad.");
+        select.innerHTML = "<option value=''>Selecciona un país</option>";
+        return;
+    }
+
+    resultadosGeo = data;
+    rellenarSelectPaises(data);
+}
+
+function rellenarSelectPaises(data) {
+    const select = $("#paisDestino");
+    select.innerHTML = "";
+    select.disabled = false;
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Selecciona un país";
+    select.appendChild(defaultOption);
+
+    const paisesUnicos = new Map();
+
+    data.forEach(item => {
+        if (!paisesUnicos.has(item.country)) {
+            paisesUnicos.set(item.country, item);
+        }
+    });
+
+    paisesUnicos.forEach((item, code) => {
+        const option = document.createElement("option");
+        option.value = code;
+        option.textContent = item.state
+            ? `${item.name}, ${item.state} (${code})`
+            : `${item.name} (${code})`;
+        select.appendChild(option);
+    });
+}
+
+function nombrePais(code) {
+    return new Intl.DisplayNames(["es"], { type: "region" }).of(code);
+}
+
+/* =====================================================
+   VALIDACIÓN PASO 1 
+===================================================== */
+
+async function validateStepOne() {
     const destination = $("#destino").value.trim();
-    const country = $("#paisDestino").value.trim();
+    const countryCode = $("#paisDestino").value;
     const startDateStr = $("#fechaIda").value;
     const endDateStr = $("#fechaVuelta").value;
 
-    if (!destination || !country || !startDateStr || !endDateStr) {
+    if (!destination || !countryCode || !startDateStr || !endDateStr) {
         alert("Por favor, rellena destino, país y ambas fechas.");
         return false;
     }
@@ -167,9 +189,24 @@ function validateStepOne() {
         return false;
     }
 
+    const seleccion = resultadosGeo.find(item =>
+        item.country === countryCode &&
+        ciudadCoincide(item, destination)
+    );
+
+
+    if (!seleccion) {
+        alert("La ciudad no coincide con el país seleccionado. Por favor, introduce exactamente el mismo nombre que sale en el país seleccionado");
+        return false;
+    }
+
     // Save state
     state.trip.destination = destination;
-    state.trip.country = country;
+    state.trip.cityName = seleccion.name;
+    state.trip.state = seleccion.state || null;
+    state.trip.country = countryCode;
+    state.trip.lat = seleccion.lat;
+    state.trip.lon = seleccion.lon;
     state.trip.startDate = startDate;
     state.trip.endDate = endDate;
     state.trip.days = getDateRange(startDate, endDate);
@@ -179,9 +216,8 @@ function validateStepOne() {
         (day) => (state.trip.activities[day.key] = [])
     );
 
-    // Fill day selector
     const select = $("#diaSelect");
-    select.replaceChildren();
+    select.innerHTML = "";
 
     state.trip.days.forEach((day, index) => {
         const option = document.createElement("option");
@@ -193,12 +229,41 @@ function validateStepOne() {
     return true;
 }
 
+function normalizar(texto) {
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+function ciudadCoincide(item, entradaUsuario) {
+    const entrada = normalizar(entradaUsuario);
+    const name = normalizar(item.name || "");
+    const state = normalizar(item.state || "");
+
+    // Caso exacto
+    if (name === entrada) return true;
+
+    // Caso Palma de Mallorca → Palma + Balearic Islands
+    if (
+        entrada.includes(name) &&
+        state &&
+        entrada.includes(state)
+    ) {
+        return true;
+    }
+
+    return false;
+}
+
+
 function renderActivitiesList() {
     const key = $("#diaSelect").value;
     const list = $("#activitiesList");
     const emptyText = $("#emptyActivities");
 
-    list.replaceChildren();
+    list.innerHTML = "";
 
     const activities = state.trip.activities[key] ?? [];
 
@@ -210,39 +275,49 @@ function renderActivitiesList() {
     emptyText.style.display = "none";
 
     activities.forEach((activity) => {
+        // LI
         const li = document.createElement("li");
-        li.className = "item-actividad";
+        li.classList.add("item-actividad");
 
-        const left = document.createElement("span");
+        // CONTENEDOR TEXTO
+        const textWrapper = document.createElement("span");
 
-        const strong = document.createElement("strong");
-        strong.appendChild(linkifyToFragment(activity.name));
+        // NOMBRE ACTIVIDAD
+        const name = document.createElement("strong");
+        name.textContent = activity.name;
 
-        const timeText =
-            activity.start && activity.end ? ` (${activity.start} - ${activity.end})` : "";
+        // HORAS
+        const time = document.createElement("span");
+        time.classList.add("text-small");
 
-        const timeSpan = document.createElement("span");
-        timeSpan.className = "text-small";
-        timeSpan.textContent = timeText;
+        if (activity.start && activity.end) {
+            time.textContent = ` (${activity.start} - ${activity.end})`;
+        }
 
-        left.append(strong, timeSpan);
+        textWrapper.appendChild(name);
+        textWrapper.appendChild(time);
 
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.dataset.id = activity.id;
+        // BOTÓN ELIMINAR
+        const button = document.createElement("button");
+        button.type = "button";
 
         const img = document.createElement("img");
         img.src = "/assets/images/trash.png";
         img.alt = "Eliminar";
-        btn.appendChild(img);
 
-        btn.addEventListener("click", () => removeActivity(key, activity.id));
+        button.appendChild(img);
 
-        li.append(left, btn);
+        button.addEventListener("click", () => {
+            removeActivity(key, activity.id);
+        });
+
+        // ENSAMBLAR LI
+        li.appendChild(textWrapper);
+        li.appendChild(button);
+
         list.appendChild(li);
     });
 }
-
 
 
 function removeActivity(dayKey, activityId) {
@@ -299,7 +374,6 @@ function handleCoverChange(file) {
     reader.readAsDataURL(file);
 }
 
-
 function finishTrip() {
     const trip = state.trip;
 
@@ -307,6 +381,8 @@ function finishTrip() {
         id: crypto.randomUUID?.() || String(Date.now()),
         destino: trip.destination,
         pais: trip.country,
+        lat: trip.lat,        
+        lon: trip.lon,        
         fechaInicio: trip.startDate.toISOString(),
         fechaFin: trip.endDate.toISOString(),
         dias: trip.days.map(d => d.key),
@@ -315,67 +391,42 @@ function finishTrip() {
         creadoEn: new Date().toISOString()
     };
 
-    // Load existing trips
     const viajes = getTravels();
-
-    // Add a new trip
     viajes.push(finalTrip);
+    const saved = saveTravels(viajes);
 
-    // Save at localStorage
-    saveTravels(viajes);
+    if (!saved) return;
 
-    alert("¡Viaje guardado!");
+    alert("¡Viaje guardado!✈️");
     window.location.href = "../viajes.html";
 }
-
 
 // ====== Events ======
 document.addEventListener("DOMContentLoaded", () => {
     const buttonBack = document.getElementById("buttonBack");
 
-    const fechaIdaInput = document.getElementById("fechaIda");
-    const fechaVueltaInput = document.getElementById("fechaVuelta");
-
-    const datepickerOptions = {
-        format: "yyyy-mm-dd",
-        autohide: true,
-        language: "es"
-    };
-
-    new Datepicker(fechaIdaInput, datepickerOptions);
-    new Datepicker(fechaVueltaInput, datepickerOptions);
+    new Datepicker($("#fechaIda"), { format: "yyyy-mm-dd", autohide: true, language: "es" });
+    new Datepicker($("#fechaVuelta"), { format: "yyyy-mm-dd", autohide: true, language: "es" });
 
     buttonBack.addEventListener("click", (e) => {
         e.preventDefault();
-
-        if (state.step === 1) {
-            window.location.href = "../viajes.html";
-        } else if (state.step === 2) {
-            showStep(1);
-        } else if (state.step === 3) {
-            showStep(2);
-        }
+        if (state.step === 1) window.location.href = "../viajes.html";
+        else showStep(state.step - 1);
     });
 
-    $("#primeraPagina").addEventListener("click", () => {
-        if (validateStepOne()) {
+    $("#primeraPagina").addEventListener("click", async () => {
+        if (await validateStepOne()) {
             showStep(2);
             renderActivitiesList();
         }
     });
 
     $("#diaSelect").addEventListener("change", renderActivitiesList);
-
     $("#addActivityButton").addEventListener("click", addActivity);
-
-    $("#buttonForm2").addEventListener("click", () => {
-        showStep(3);
-    });
-
+    $("#buttonForm2").addEventListener("click", () => showStep(3));
     $("#portada").addEventListener("change", (e) =>
         handleCoverChange(e.target.files?.[0])
     );
-
     $("#btnFinalizar").addEventListener("click", finishTrip);
 
     showStep(1);

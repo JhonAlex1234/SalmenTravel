@@ -4,13 +4,17 @@
     <meta charset="UTF-8">
     <title>Clima del destino</title>
 
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/SalmenTravelLogoNaranja.png">
+
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@300;400;900&family=Jaini+Purva&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@300;400;900&family=Jaini+Purva&display=swap"
+        rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/menu.css">
@@ -68,13 +72,15 @@
     <!-- CONTENEDOR PRINCIPAL -->
     <section class="detalle-clima">
 
-        <!-- HEADER CIUDAD -->
+        <!-- HEADER DESTINO -->
         <div class="detalle-header">
-            <!-- Se puede rellenar por JS si luego lo haces dinámico -->
-            <h1 class="ciudad-nombre">Madrid</h1>
+            <!-- JS insertará: Ciudad · País -->
+            <h1 class="ciudad-nombre"></h1>
         </div>
 
-        <!-- CLIMA DEL DÍA DE HOY -->
+        <!-- ===================== -->
+        <!-- CLIMA DE HOY -->
+        <!-- ===================== -->
         <section class="clima-hoy">
             <div class="hoy-wrapper">
 
@@ -103,7 +109,9 @@
             </div>
         </section>
 
-        <!-- Clima en los próximos días -->
+        <!-- ===================== -->
+        <!-- PRÓXIMOS DÍAS -->
+        <!-- ===================== -->
         <section class="clima-proximos">
 
             <!-- TÍTULO -->
@@ -112,10 +120,8 @@
             </div>
 
             <!-- CONTENEDOR DINÁMICO -->
-            <!-- El JS inserta aquí las tarjetas -->
-            <div class="proximos-content">
-                <!-- tarjetas generadas por JS -->
-            </div>
+            <!-- JS genera aquí las tarjetas -->
+            <div class="proximos-content"></div>
 
         </section>
 
