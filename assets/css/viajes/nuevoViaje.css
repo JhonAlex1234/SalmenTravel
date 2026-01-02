@@ -358,7 +358,7 @@ h1 {
     background: #F6F1E7;
     border-radius: 14px;
     border: 2px solid #CDBE9E;
-    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
     font-family: "Josefin Sans", sans-serif;
 }
 
@@ -378,7 +378,7 @@ h1 {
 }
 
 .datepicker-controls .button:hover {
-    background: rgba(255,255,255,.15);
+    background: rgba(255, 255, 255, .15);
     border-radius: 6px;
 }
 
@@ -510,6 +510,32 @@ h1 {
     scale: 1.1;
     opacity: 1;
 }
+
+
+.item-actividad,
+.item-actividad span,
+.activity-item,
+.activity-name {
+    min-width: 0;
+}
+
+.activity-link {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.item-actividad strong,
+.activity-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+    display: inline-block;
+}
+
 
 .day-activities::-webkit-scrollbar {
     width: 6px;

@@ -21,6 +21,33 @@
     <script src="../assets/js/menuArriba.js" type="module"></script>
 </head>
 
+<!-- Modal Añadir Actividad -->
+<div id="activityModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h3 id="modalTitle" class="modal-title">Asigna una actividad</h3>
+
+        <label class="modal-label" for="modalActivityName">Nombre de la actividad</label>
+        <input id="modalActivityName" type="text" class="modal-input" placeholder="Ej: Torre Eiffel">
+
+        <div class="modal-row">
+            <div class="modal-col">
+                <label class="modal-label" for="modalHoraInicio">Hora de inicio</label>
+                <input id="modalHoraInicio" type="time" class="modal-input">
+            </div>
+
+            <div class="modal-col">
+                <label class="modal-label" for="modalHoraFin">Hora final</label>
+                <input id="modalHoraFin" type="time" class="modal-input">
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" id="modalCancel" class="modal-btn cancel">Cancelar</button>
+            <button type="button" id="modalSave" class="modal-btn save">Añadir actividad</button>
+        </div>
+    </div>
+</div>
+
 <body>
 
     <header>
@@ -86,6 +113,9 @@
                     <div class="actividades-header text-center">
                         <h2>Actividades en <span class="ciudad"></span></h2>
                     </div>
+
+                    <div id="activitiesContent" class="contenidoActividades">
+                    </div>
                 </section>
 
                 <div class="accionesFinales d-flex flex-column flex-md-row justify-content-center gap-3 mt-4">
@@ -98,12 +128,9 @@
                         Eliminar viaje
                     </button>
                 </div>
-
             </section>
-
         </div>
     </main>
-
 </body>
 
 </html>
