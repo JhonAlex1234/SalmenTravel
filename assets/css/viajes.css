@@ -1,98 +1,162 @@
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    transition: all 0.3s ease;
-    cursor: url("../images/pluma.png"), auto;
+*{
+  padding:0;
+  margin:0;
+  box-sizing:border-box;
+  transition:all .22s ease;
 }
 
-.londrina-solid-thin {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 100;
-  font-style: normal;
+.londrina-solid-thin{font-family:"Londrina Solid",sans-serif;font-weight:100}
+.londrina-solid-light{font-family:"Londrina Solid",sans-serif;font-weight:300}
+.londrina-solid-regular{font-family:"Londrina Solid",sans-serif;font-weight:400}
+.londrina-solid-black{font-family:"Londrina Solid",sans-serif;font-weight:900}
+
+header{
+  background-color:#6C8E6B;
+  width:100%;
+  height:120px;
+  box-shadow:0 2px 0 rgba(0,0,0,.03);
 }
 
-.londrina-solid-light {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 300;
-  font-style: normal;
+body{
+  background-color:#EDE5D0;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-family:"Josefin Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+  color:#222;
 }
 
-.londrina-solid-regular {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+.header-container{
+  height:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:40px 60px;
 }
 
-.londrina-solid-black {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 900;
-  font-style: normal;
+.header-container img{
+  width:200px;
+  object-fit:contain;
 }
 
-
-header {
-    background-color: #6C8E6B;
-    width: 100%;
-    height: 120px;
+.header-container nav{
+  display:flex;
+  gap:70px;
+  align-items:center;
 }
 
-body {
-    background-color: #EDE5D0;
+.header-container nav a{
+  font-size:34px;
+  text-decoration:none;
+  color:#ffffff;
+  font-family:"Londrina Solid",sans-serif;
 }
 
-.header-container {
-    height: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 40px;
+.header-container nav a:hover{
+  transform:scale(1.06);
+  text-decoration:underline;
 }
 
-.header-container img {
-    width: 200px;
-    object-fit: contain;
+.contenido{
+  margin:40px auto 80px;
+  max-width:1200px;
+  padding:0 16px;
 }
 
-.header-container nav {
-    display: flex;
-    gap: 70px
+.col-12.col-md-11.col-lg-10{margin:0 auto}
+
+.Título{margin-top:8px;text-align:center}
+
+.titulo{
+  font-family:"Londrina Solid",cursive;
+  font-weight:400;
+  font-size:64px;
+  color:#222;
+  letter-spacing:1px;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);
+  margin-bottom:12px;
 }
 
-.header-container nav a {
-    font-size: 36px;
-    text-decoration: none;
-    color: white;
-    font-family: "Londrina Solid", sans-serif;
+.tarjetaViaje{
+  background:#EFE2C2;
+  border-radius:14px;
+  box-shadow:0 8px 0 rgba(0,0,0,.06),0 10px 20px rgba(0,0,0,.05);
+  min-height:460px;
+  padding:28px;
+  position:relative;
+  border:1px solid rgba(0,0,0,.03);
+  overflow:visible;
 }
 
-.header-container nav a:hover {
-    transform: scale(1.1);
+.botón{
+  position:absolute;
+  top:18px;
+  right:22px;
+  background:#6C8E6B;
+  color:#fff;
+  padding:10px 18px;
+  border-radius:10px;
+  box-shadow:0 4px 0 rgba(0,0,0,.08);
+  text-decoration:none;
+  font-family:"Londrina Solid",cursive;
+  font-size:20px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:none;
 }
 
-.content{
-    margin: 80px;
-    justify-items: center;
+.botón:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.1)}
+
+.ícono{
+  width:28px;
+  height:28px;
+  object-fit:contain;
+  display:inline-block;
+  vertical-align:middle;
+  margin-right:0;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.12));
+  background:transparent;
 }
 
-.content .Título{
-    font-size: 40px;
-    font-family: "Londrina Solid", sans-serif;
+.columnasInfo{
+  margin-top:48px;
+  padding:6px 18px;
+  color:#2b2b2b;
+  font-family:"Londrina Solid",cursive;
+  font-size:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
-@media (max-width: 430px) {
-
-    .header-container {
-        flex-direction: column;
-        text-align: center;
-        gap: 20px;
-    }
-
-    .header-container nav {
-        flex-direction: column;
-    }
-
-    .header-container img {
-        width: 180px;
-    }
+.columnasInfo .col-header{
+  flex:1;
+  text-align:left;
+  padding:0 20px;
 }
+
+.InfoContenido{
+  margin-top:36px;
+  min-height:260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.empty-text{
+  font-family:"Londrina Solid",cursive;
+  font-size:28px;
+  color:#2b2b2b;
+  text-align:center;
+  max-width:80%;
+  line-height:1.2;
+}
+
+h2{font-family:Georgia,serif;color:#4a593d}
+
+.btn-success{background-color:#184005;border:none;color:#fff}
+.btn-success:hover{background-color:#5a784d}
+
+a{color:inherit}
+p{line-height:1.35}
+img{display:inline-block;max-width:100%}

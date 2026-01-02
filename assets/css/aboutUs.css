@@ -57,6 +57,44 @@ body {
     font-style: normal;
 }
 
+/* =========================================
+    4. HEADER
+   ========================================= */
+header {
+    background-color: #6C8E6B;
+    width: 100%;
+    height: 120px;
+}
+
+.header-container {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+}
+
+.header-container img {
+    width: 200px;
+    object-fit: contain;
+}
+
+.header-container nav {
+    display: flex;
+    gap: 70px;
+}
+
+.header-container nav a {
+    font-size: 36px;
+    text-decoration: none;
+    color: white;
+    font-family: "Londrina Solid", sans-serif;
+}
+
+.header-container nav a:hover{
+  transform:scale(1.06);
+  text-decoration:underline;
+}
 
 /* =========================================
     5. MAIN CONTENT & NAVIGATION BUTTONS
@@ -306,75 +344,30 @@ body {
 
 
 /* =========================================
-    9. RESPONSIVE LAYOUT & MEDIA QUERIES
+   9. RESPONSIVE MEDIA QUERIES
    ========================================= */
 
-.menu-icon {
-    display: none;
-    cursor: pointer;
-}
-
-.mobile-menu {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background-color: #6C8E6B;
-    padding: 90px 20px 40px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    z-index: 1000;
-    transform: translateX(-100%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.4s ease, opacity 0.3s ease;
-}
-
-.mobile-menu.show {
-    transform: translateX(0);
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.mobile-menu a {
-    font-size: 28px;
-    font-family: "Londrina Solid", sans-serif;
-    color: white;
-    text-decoration: none;
-    text-align: center;
-}
-
-.close-btn {
-    position: absolute;
-    top: 25px;
-    right: 30px;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-/* =========================================
-    TABLET & MOBILE BREAKPOINT (< 900px)
-   ========================================= */
 @media (max-width: 900px) {
 
-    .desktop-nav {
-        display: none !important;
-    }
-
-    .menu-icon {
-        display: block;
+    header {
+        height: auto;
+        padding-bottom: 20px;
     }
 
     .header-container {
-        justify-content: space-between;
+        flex-direction: column;
+        gap: 20px;
         padding: 20px;
     }
 
-    .header-container img {
-        width: 150px;
+    .header-container nav {
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header-container nav a {
+        font-size: 28px;
     }
 
     .content {
@@ -382,31 +375,32 @@ body {
     }
 
     .content .Título h1 {
-        font-size: 45px;
+        font-size: 50px;
         text-align: center;
     }
 
     .content .NavAU {
         flex-direction: column;
         width: 100%;
-        gap: 15px;
-    }
-
-    .NavAU a,
-    .NavAU button {
-        width: 100%;
         max-width: 400px;
     }
 
-    .content .info-card {
-        margin-top: 50px;
+    .NavAU button {
         width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .content .info-card {
+        width: 100%;
+        margin-top: 50px;
     }
 
     .content .card-body {
+        padding: 15px;
         flex-direction: column;
         gap: 30px;
-        padding: 20px;
     }
 
     .content .mission-card,
@@ -414,35 +408,29 @@ body {
         width: 100%;
     }
 
-    .content .form-contact-us {
-        padding: 20px;
-    }
-}
-
-/* =========================================
-    SMALL MOBILE BREAKPOINT (< 480px)
-   ========================================= */
-@media (max-width: 480px) {
-
-    .header-container img {
-        width: 120px;
-    }
-
-    .content .Título h1 {
-        font-size: 36px;
-    }
-
-    .content .member-card {
-        padding: 15px;
-        gap: 15px;
-    }
-
-    .content .member-card>img {
-        width: 80px;
-        height: 80px;
-    }
-
-    .content .member-card h4 {
+    .content .text-box {
         font-size: 18px;
+        text-align: left;
+
+    }
+
+    .content .card-header {
+        font-size: 18px;
+        padding: 10px;
+    }
+
+    .content .form-contact-us {
+        padding: 20px 10px;
+    }
+
+    .content .form-contact-us button {
+        font-size: 18px;
+    }
+
+    #about-section,
+    #mission-section,
+    #team-section,
+    #contact-section {
+        scroll-margin-top: 40px;
     }
 }

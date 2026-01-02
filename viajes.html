@@ -7,30 +7,58 @@
     <title>TripPlanner</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chela+One&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Josefin+Sans:ital@0;1&family=Londrina+Solid:wght@100;300;400;900&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chela+One&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Josefin+Sans:ital@0;1&family=Londrina+Solid:wght@100;300;400;900&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
     <link rel="stylesheet" href="./assets/css/reset.css">
     <link rel="stylesheet" href="./assets/css/viajes.css">
 </head>
 
 <body>
     <header>
-    <div class="header-container">
-        <nav>
-            <a href="home.html">Home</a>
-            <a href="viajes.html">Viajes</a>
-            <a href="clima.html">Clima</a>
-            <a href="aboutUs.html">Sobre Nosotros</a>
-            <a href="sugerenciasIA.html">Sugerencias con IA</a>
-        </nav>
+        <div class="header-container">
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="viajes.html">Viajes</a>
+                <a href="clima.html">Clima</a>
+                <a href="aboutUs.html">Sobre Nosotros</a>
+                <a href="sugerenciasIA.html">Sugerencias con IA</a>
+            </nav>
 
-        <img src="assets/images/SalmenTravelLogo.png" alt="Logo de salmen travel">
-    </div>
+            <img src="assets/images/SalmenTravelLogo.png" alt="Logo de salmen travel">
+        </div>
     </header>
 
-    <div class="content">
-        <div class = "Título"><h1>Sugerenias con IA</h1></div>
-    </div>
+    <main class="container">
+        <div class="contenido">
+            <div class="col-12 col-md-11 col-lg-10">
+
+                <div class="Título">
+                    <h1 class="titulo">Tus viajes</h1>
+                </div>
+
+                <section class="tarjetaViaje">
+                    <a href="viajes/nuevoViaje.html" class="botón">
+                        <img src="assets/images/add-button.png" alt="Icono nuevo viaje" class="ícono">
+                        <span>Nuevo Viaje</span>
+                    </a>
+
+                    <div class="columnasInfo">
+                        <div class="col-header">Destino</div>
+                        <div class="col-header">Fecha de inicio</div>
+                        <div class="col-header">Fecha de vuelta</div>
+                    </div>
+
+                    <div class="InfoContenido">
+                        <p class="empty-text">No hay viajes programados, ¡anímate a viajar y crea uno!</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
 </body>
 </html>
