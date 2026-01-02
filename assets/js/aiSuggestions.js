@@ -1,75 +1,69 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { parse } from "marked"; 
 
-
-// --- CONFIGURATION ---
-const API_KEY = "AIzaSyD3I45w28Dl8-1sFHXoikQTiS0LK2AFDT4"; 
+// --- CONFIGURACIÓN ---
+const API_KEY = "AIzaSyCzX8jL2em89OluHaPTX3UEvJS90MGCKOE"; 
 const SYSTEM_INSTRUCTION = `
-You are a friendly and enthusiastic Travel Assistant AI. 
-1. Role: Act like a knowledgeable travel scout. Use emojis frequently.
-2. Format: Use Markdown. Bold city names. Use bullet points for activities. Keep paragraphs short.
-3. Structure: [Destination Name] [Flag]. Brief Description. Top 3 Activities list.
-4. Guardrails: Do NOT book tickets. If topics are not travel, politely decline. Max 3 suggestions.
+Eres un asistente de viajes amigable y entusiasta llamado Salmen. 
+1. Rol: Actúa como un experto explorador de viajes. Usa emojis frecuentemente.
+2. Idioma: RESPONDE SIEMPRE EN ESPAÑOL.
+3. Formato: Usa Markdown. Pon en negrita los nombres de ciudades. Usa viñetas para actividades. Mantén los párrafos cortos.
+4. Estructura: [Nombre del Destino] [Bandera]. Breve descripción. Lista de Top 3 Actividades.
+5. Límites: NO reserves billetes. Si el tema no es de viajes, declina educadamente. Máximo 3 sugerencias.
 `;
 
-// --- DOM ELEMENTS ---
+// --- ELEMENTOS DEL DOM ---
 const chatWindow = document.getElementById('chatWindow');
 const userInput = document.getElementById('userInput');
 const sendBtn = document.getElementById('sendBtn');
 const typingIndicator = document.getElementById('typingIndicator');
 
-// --- INITIALIZE API ---
+// --- INICIALIZAR API Y SESIÓN ---
 const genAI = new GoogleGenerativeAI(API_KEY);
 const model = genAI.getGenerativeModel({ 
-    model: "gemini-1.5-flash", 
+    model: "gemini-2.5-flash", 
     systemInstruction: SYSTEM_INSTRUCTION
 });
 
-// Chat History
-let chatHistory = [
-    {
-        role: "user",
-        parts: [{ text: "Hello" }],
-    },
-    {
-        role: "model",
-        parts: [{ text: "Hi! I'm here to help you find your next adventure. ✈️ Tell me what kind of scenery you enjoy!" }],
-    },
-];
+// Iniciamos el chat una sola vez para guardar memoria
+const chatSession = model.startChat({
+    history: [
+        {
+            role: "user",
+            parts: [{ text: "Hola" }],
+        },
+        {
+            role: "model",
+            parts: [{ text: "¡Hola! Estoy aquí para ayudarte a encontrar tu próxima aventura. ✈️ ¡Dime qué tipo de paisaje disfrutas!" }],
+        },
+    ],
+    generationConfig: {
+        maxOutputTokens: 2000, 
+        temperature: 0.8,
+    }
+});
 
-// --- MAIN FUNCTIONS ---
+// --- FUNCIONES PRINCIPALES ---
 
 async function sendMessage() {
     const text = userInput.value.trim();
     if (!text) return;
 
-    // 1. Add User Message to UI
+    // 1. Añadir mensaje del usuario a la UI
     addMessageToUI(text, 'user');
     userInput.value = '';
     
-    // 2. Show Loading State
+    // 2. Mostrar estado de carga
     typingIndicator.style.display = 'block';
     sendBtn.disabled = true;
-    chatWindow.scrollTop = chatWindow.scrollHeight;
+    chatWindow.scrollTop = chatWindow.scrollHeight; 
 
     try {
-        // 3. Start Chat Session
-        const chat = model.startChat({
-            history: chatHistory,
-            generationConfig: {
-                maxOutputTokens: 500,
-                temperature: 0.8,
-            }
-        });
-
-        // 4. Send Message to Gemini
-        const result = await chat.sendMessage(text);
+        // 3. Enviar mensaje a la sesión existente
+        const result = await chatSession.sendMessage(text);
         const responseText = result.response.text();
 
-        // 5. Update History
-        chatHistory.push({ role: "user", parts: [{ text: text }] });
-        chatHistory.push({ role: "model", parts: [{ text: responseText }] });
-
-        // 6. Update UI
+        // 4. Actualizar UI con la respuesta
         typingIndicator.style.display = 'none';
         sendBtn.disabled = false;
         addMessageToUI(responseText, 'ai');
@@ -78,7 +72,7 @@ async function sendMessage() {
         console.error("Error:", error);
         typingIndicator.style.display = 'none';
         sendBtn.disabled = false;
-        addMessageToUI("⚠️ Lo siento, ahora mismo tengo problemas para conectarme a la base de datos de viajes.", 'ai');
+        addMessageToUI("⚠️ Lo siento, tuve un problema de conexión. Inténtalo de nuevo.", 'ai');
     }
 }
 
@@ -86,15 +80,18 @@ function addMessageToUI(text, sender) {
     const div = document.createElement('div');
     div.classList.add('message', sender);
 
-    let formattedText = text
-        .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>') 
-        .replace(/\* /g, '• ') 
-        .replace(/\n/g, '<br>'); 
+    // Parsear Markdown (negritas, listas, etc.)
+    let formattedText;
+    try {
+        formattedText = parse(text); 
+    } catch (e) {
+        formattedText = text.replace(/\n/g, '<br>');
+    }
 
     const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
     div.innerHTML = `
-        ${formattedText}
+        <div class="message-content">${formattedText}</div>
         <span class="timestamp">${time}</span>
     `;
     
@@ -104,10 +101,8 @@ function addMessageToUI(text, sender) {
 
 // --- EVENT LISTENERS ---
 
-// Click "Send" button
 sendBtn.addEventListener('click', sendMessage);
 
-// Press "Enter" key in input box
 userInput.addEventListener('keypress', (event) => {
     if (event.key === 'Enter') {
         sendMessage();

@@ -194,7 +194,6 @@ header {
     7. SPECIFIC SECTION STYLES
    ========================================= */
 
-/* Mission & Vision Specifics */
 .content .mission-card,
 .content .vision-card {
     background-color: #F6F1E7;
@@ -339,105 +338,71 @@ header {
    9. RESPONSIVE MEDIA QUERIES
    ========================================= */
 
-/* --- Tablet and Smaller (Max Width: 900px) --- */
 @media (max-width: 900px) {
 
-    /* 1. Adjust Header Layout */
     header {
         height: auto;
-        /* Allow header to grow if content stacks */
         padding-bottom: 20px;
     }
 
     .header-container {
         flex-direction: column;
-        /* Stack Logo and Nav */
         gap: 20px;
         padding: 20px;
     }
 
     .header-container nav {
         gap: 30px;
-        /* Reduce gap between links */
         flex-wrap: wrap;
-        /* Allow links to wrap to next line */
         justify-content: center;
     }
 
     .header-container nav a {
         font-size: 28px;
-        /* Smaller font for links */
     }
 
-    /* 2. Adjust Main Content Margins */
     .content {
         margin: 40px 20px;
-        /* Less margin on sides */
     }
 
     .content .Título h1 {
         font-size: 50px;
-        /* Smaller main title */
         text-align: center;
     }
 
-    /* 3. Stack the Navigation Buttons */
     .content .NavAU {
         flex-direction: column;
-        /* Stack buttons vertically */
         width: 100%;
         max-width: 400px;
-        /* Prevent them from getting too wide */
     }
 
     .NavAU button {
         width: 100%;
-        /* Make buttons fill the width */
     }
 }
 
-/* --- Mobile Phones (Max Width: 600px) --- */
 @media (max-width: 600px) {
 
-    /* 1. Header Changes */
-    .header-container nav {
-        flex-direction: column;
-        /* Stack links vertically */
-        gap: 15px;
-    }
-
-    .header-container img {
-        width: 150px;
-        /* Smaller Logo */
-    }
-
-    /* 2. Card Adjustments */
     .content .info-card {
         width: 100%;
-        /* Use full width */
         margin-top: 50px;
-        /* Less space between cards */
     }
 
     .content .card-body {
         padding: 15px;
         flex-direction: column;
-        /* Stack Mission/Vision side-by-side elements */
         gap: 30px;
     }
 
-    /* Ensure Mission and Vision cards take full width inside the body */
     .content .mission-card,
     .content .vision-card {
         width: 100%;
     }
 
-    /* 3. Text Adjustments */
     .content .text-box {
         font-size: 18px;
-        /* Slightly smaller text for readability */
         text-align: left;
-        /* Justified text can look bad on mobile */
+
     }
 
     .content .card-header {
@@ -445,18 +410,14 @@ header {
         padding: 10px;
     }
 
-    /* 4. Form Adjustments */
     .content .form-contact-us {
         padding: 20px 10px;
-        /* Less padding inside form container */
     }
 
     .content .form-contact-us button {
         font-size: 18px;
     }
 
-    /* 5. Adjust Scroll Offset for Mobile */
-    /* Header is taller/different on mobile, so we adjust where the scroll lands */
     #about-section,
     #mission-section,
     #team-section,
