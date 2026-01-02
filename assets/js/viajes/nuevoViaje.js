@@ -25,7 +25,7 @@ const state = {
     }
 };
 
-// ====== Date helpers ======
+// Date helpers
 const pad = (n) => (n < 10 ? `0${n}` : `${n}`);
 
 const toKey = (date) =>
@@ -61,6 +61,60 @@ function getDateRange(startDate, endDate) {
     }
 
     return result;
+}
+
+function normalizeUrl(url) {
+    const u = String(url || "").trim();
+    if (!u) return null;
+    // Si escriben "www.google.com" lo convertimos a https://www.google.com
+    if (/^www\./i.test(u)) return "https://" + u;
+    // Si ya trae http/https lo dejamos
+    if (/^https?:\/\//i.test(u)) return u;
+    // Si parece dominio (mdn, github, etc.), también lo convertimos
+    if (/^[\w-]+\.[\w.-]+(\/.*)?$/i.test(u)) return "https://" + u;
+    return null;
+}
+
+function linkifyToFragment(text) {
+    const frag = document.createDocumentFragment();
+    const str = String(text || "");
+
+    // Detecta http(s)://..., www...., o dominio.tld/...
+    const urlRegex = /((https?:\/\/|www\.)[^\s]+|[\w-]+\.[\w.-]+\/[^\s]*)/gi;
+
+    let lastIndex = 0;
+    let match;
+
+    while ((match = urlRegex.exec(str)) !== null) {
+        const start = match.index;
+        const raw = match[0];
+
+        if (start > lastIndex) {
+            frag.appendChild(document.createTextNode(str.slice(lastIndex, start)));
+        }
+
+        const href = normalizeUrl(raw);
+
+        if (href) {
+            const a = document.createElement("a");
+            a.href = href;
+            a.textContent = raw;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "activity-link";
+            frag.appendChild(a);
+        } else {
+            frag.appendChild(document.createTextNode(raw));
+        }
+
+        lastIndex = start + raw.length;
+    }
+
+    if (lastIndex < str.length) {
+        frag.appendChild(document.createTextNode(str.slice(lastIndex)));
+    }
+
+    return frag;
 }
 
 function showStep(step) {
@@ -127,7 +181,7 @@ function validateStepOne() {
 
     // Fill day selector
     const select = $("#diaSelect");
-    select.innerHTML = "";
+    select.replaceChildren();
 
     state.trip.days.forEach((day, index) => {
         const option = document.createElement("option");
@@ -144,7 +198,7 @@ function renderActivitiesList() {
     const list = $("#activitiesList");
     const emptyText = $("#emptyActivities");
 
-    list.innerHTML = "";
+    list.replaceChildren();
 
     const activities = state.trip.activities[key] ?? [];
 
@@ -159,28 +213,37 @@ function renderActivitiesList() {
         const li = document.createElement("li");
         li.className = "item-actividad";
 
+        const left = document.createElement("span");
+
+        const strong = document.createElement("strong");
+        strong.appendChild(linkifyToFragment(activity.name));
+
         const timeText =
-            activity.start && activity.end
-                ? ` (${activity.start} - ${activity.end})`
-                : "";
+            activity.start && activity.end ? ` (${activity.start} - ${activity.end})` : "";
 
-        li.innerHTML = `
-            <span>
-                <strong>${activity.name}</strong>
-                <span class="text-small">${timeText}</span>
-            </span>
-            <button type="button" data-id="${activity.id}">
-                <img src="/assets/images/trash.png" alt="Eliminar">
-            </button>
-        `;
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "text-small";
+        timeSpan.textContent = timeText;
 
-        li.querySelector("button").addEventListener("click", () => {
-            removeActivity(key, activity.id);
-        });
+        left.append(strong, timeSpan);
 
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.id = activity.id;
+
+        const img = document.createElement("img");
+        img.src = "/assets/images/trash.png";
+        img.alt = "Eliminar";
+        btn.appendChild(img);
+
+        btn.addEventListener("click", () => removeActivity(key, activity.id));
+
+        li.append(left, btn);
         list.appendChild(li);
     });
 }
+
+
 
 function removeActivity(dayKey, activityId) {
     state.trip.activities[dayKey] =
@@ -235,6 +298,7 @@ function handleCoverChange(file) {
     };
     reader.readAsDataURL(file);
 }
+
 
 function finishTrip() {
     const trip = state.trip;
@@ -310,10 +374,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("#portada").addEventListener("change", (e) =>
         handleCoverChange(e.target.files?.[0])
-    );
-
-    $(".dropzone").addEventListener("click", () =>
-        $("#portada").click()
     );
 
     $("#btnFinalizar").addEventListener("click", finishTrip);

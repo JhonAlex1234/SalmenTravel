@@ -14,7 +14,7 @@ function formatDate(date) {
 
 function deleteTravel(id) {
   let viajes = getTravels();
-  viajes = viajes.filter(v => v.id !== id);
+  viajes = viajes.filter((v) => v.id !== id);
   saveTravels(viajes);
   showTravels();
 }
@@ -24,56 +24,100 @@ function showParticularTravel(id) {
   window.location.href = "viajes/verViaje.html";
 }
 
+function clearElement(el) {
+  el.replaceChildren();
+}
+
+function createEmptyMessage() {
+  const p = document.createElement("p");
+  p.className = "empty-text";
+  p.textContent = "No hay viajes programados, ¡anímate a viajar y crea uno!";
+  return p;
+}
+
+function createActionButton(className, imgSrc, alt) {
+  const btn = document.createElement("button");
+  btn.className = className;
+
+  const img = document.createElement("img");
+  img.src = imgSrc;
+  img.alt = alt;
+
+  btn.appendChild(img);
+  return btn;
+}
+
+function editTravel(id) {
+  localStorage.setItem("viajeSeleccionado", String(id));
+  window.location.href = "viajes/modificarViaje.html";
+}
+
+
+function createTravelRow(travel) {
+  const travelBox = document.createElement("div");
+  travelBox.classList.add("travel-row");
+
+  // Destino (img + strong)
+  const destino = document.createElement("div");
+  destino.className = "destino";
+
+  const flag = document.createElement("img");
+  flag.className = "flag";
+  flag.src = travel.portada || "assets/images/placeholder-trip.png";
+  flag.alt = `Portada de ${travel.destino}`;
+
+  const strong = document.createElement("strong");
+  strong.textContent = travel.destino;
+
+  destino.append(flag, strong);
+
+  // Fechas
+  const inicio = document.createElement("div");
+  inicio.textContent = formatDate(travel.fechaInicio);
+
+  const fin = document.createElement("div");
+  fin.textContent = formatDate(travel.fechaFin);
+
+  // Acciones
+  const acciones = document.createElement("div");
+  acciones.className = "acciones";
+
+  const editBtn = createActionButton("btn-edit", "assets/images/pen.png", "Editar");
+  const deleteBtn = createActionButton("btn-delete", "assets/images/trash.png", "Eliminar");
+
+  // Listeners
+  travelBox.addEventListener("click", () => showParticularTravel(travel.id));
+
+  deleteBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    deleteTravel(travel.id);
+  });
+
+  editBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        editTravel(travel.id);
+    });
+
+  acciones.append(editBtn, deleteBtn);
+
+  // Montaje final
+  travelBox.append(destino, inicio, fin, acciones);
+
+  return travelBox;
+}
+
 function showTravels() {
   const container = document.querySelector(".InfoContenido");
   const travels = getTravels();
 
-  container.innerHTML = "";
+  clearElement(container);
 
   if (travels.length === 0) {
-    container.innerHTML = `
-    <p class="empty-text">
-      No hay viajes programados, ¡anímate a viajar y crea uno!
-    </p>
-  `;
+    container.appendChild(createEmptyMessage());
+    return;
   }
 
-  travels.forEach(element => {
-    const travelBox = document.createElement("div");
-    travelBox.classList.add("travel-row");
-
-    travelBox.innerHTML = `
-    <div class="destino">
-      <img class="flag"
-     src="${element.portada || 'assets/images/placeholder-trip.png'}"
-     alt="Portada de ${element.destino}">
-      <strong>${element.destino}</strong>
-    </div>
-
-    <div>${formatDate(element.fechaInicio)}</div>
-    <div>${formatDate(element.fechaFin)}</div>
-
-    <div class="acciones">
-      <button class="btn-edit">
-        <img src="assets/images/pen.png" alt="Editar">
-      </button>
-
-      <button class="btn-delete">
-        <img src="assets/images/trash.png" alt="Eliminar">
-      </button>
-    </div>
-  `;
-
-    travelBox.addEventListener("click", () => {
-      showParticularTravel(element.id);
-    });
-
-    const deleteBtn = travelBox.querySelector(".btn-delete");
-    deleteBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      deleteTravel(element.id);
-    });
-
-    container.appendChild(travelBox);
+  travels.forEach((travel) => {
+    container.appendChild(createTravelRow(travel));
   });
-};
+}
