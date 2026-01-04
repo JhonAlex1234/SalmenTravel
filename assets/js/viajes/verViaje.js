@@ -249,8 +249,15 @@ function wireEditDeleteButtons(travelId) {
     });
 
 
-    btnDelete?.addEventListener("click", () => {
-        if (!confirm("¿Seguro que quieres eliminar este viaje?")) return;
+    btnDelete?.addEventListener("click", async () => {
+        const ok = await uiConfirm("¿Seguro que quieres eliminar este viaje?", {
+            title: "Eliminar viaje",
+            type: "warning",
+            okText: "Sí, eliminar",
+            cancelText: "Cancelar"
+        });
+
+        if (!ok) return;
 
         const viajes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
         const filtered = viajes.filter((v) => v.id !== travelId);
@@ -373,18 +380,24 @@ function initActivityModalEvents() {
 
     btnCancel.addEventListener("click", closeActivityModal);
 
-    btnSave.addEventListener("click", () => {
+    btnSave.addEventListener("click", async () => {
         const name = document.getElementById("modalActivityName").value.trim();
         const start = document.getElementById("modalHoraInicio").value;
         const end = document.getElementById("modalHoraFin").value;
 
         if (!name) {
-            alert("Escribe el nombre de la actividad.");
+            await uiAlert("Escribe el nombre de la actividad.", {
+                title: "Campo obligatorio",
+                type: "warning"
+            });
             return;
         }
 
         if (start && end && start >= end) {
-            alert("La hora final debe ser posterior a la de inicio.");
+            await uiAlert("La hora final debe ser posterior a la de inicio.", {
+                title: "Horas inválidas",
+                type: "warning"
+            });
             return;
         }
 

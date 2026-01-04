@@ -23,7 +23,9 @@
     <link rel="stylesheet" href="/assets/css/viajes/modificarViaje.css">
     <link rel="stylesheet" href="/assets/css/viajes/nuevoViaje.css">
     <link rel="stylesheet" href="/assets/css/menu.css">
+    <link rel="stylesheet" href="/assets/css/utils/popup.css">
 
+    <script src="/assets/js/utils/popup.js"  type="module"></script>
     <script src="/assets/js/viajes/modificarViaje.js" type="module"></script>
     <script src="/assets/js/menuArriba.js" type="module"></script>
 
@@ -95,8 +97,9 @@
                                             placeholder="Ciudad o lugar (ej. Madrid)" required />
 
                                         <label for="paisDestino" class="label">¿De qué país?</label>
-                                        <input type="text" id="paisDestino" class="text" placeholder="País (ej. España)"
-                                            required />
+                                        <select id="paisDestino" class="text" disabled required>
+                                            <option value="">Selecciona un país</option>
+                                        </select>
                                     </div>
 
                                     <img class="plane" src="/assets/images/plane.png" alt="sello avión">
@@ -215,35 +218,5 @@
             </div>
         </section>
     </main>
-
-    <!-- MODAL confirmación destino -->
-    <div class="modal fade" id="confirmDestinoModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Cambiaste el destino</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body">
-                    Si cambias el país o la ciudad, <strong>se borrarán todas las actividades</strong> del viaje y
-                    tendrás que
-                    crearlas de nuevo.
-                    <br><br>
-                    ¿Quieres continuar?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" id="btnCancelarCambioDestino" class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                        Cancelar
-                    </button>
-                    <button type="button" id="btnConfirmarCambioDestino" class="btn btn-danger">
-                        Continuar y borrar actividades
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
 </body>
-
 </html>
