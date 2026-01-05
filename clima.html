@@ -4,10 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TripPlanner</title>
+    <title>SalmenTravel+ - Clima General</title>
+
+    <!-- Icono de SalmenTavel+ en el navegador -->
     <link rel="shortcut icon" type="image/x-icon" href="../assets/images/SalmenTravelLogoNaranja.png">
     
+    <!-- CSS de Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <!-- Fuentes usados en la web -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
@@ -16,14 +21,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jaini+Purva&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
-
+    <!-- CSS -->
     <link rel="stylesheet" href="./assets/css/reset.css">
     <link rel="stylesheet" href="./assets/css/clima.css">
     <link rel="stylesheet" href="./assets/css/menu.css">
     
+    <!-- JS -->
     <script src="assets/js/menuArriba.js" type="module"></script>
     <script src="assets/js/clima.js" type="module"></script>
-
 </head>
 
 <body>
@@ -66,27 +71,33 @@
 
         <section class="clima-section">
 
-            <!-- HEADER -->
+            <!-- HEADER de la página-->
             <div class="clima-header">
                 <h2>El clima en tus destinos</h2>
             </div>
 
-            <!-- CONTENIDO -->
+            <!-- CONTENIDO de la parte del clima, que incluye tarjetas con información dentro de estas-->
             <div class="clima-content">
 
+                <!-- Contenido de la tarjeta si no hay ningún viaje creado-->
                 <section id="no-viajes" class="empty-clima">
-                    <section class="empty-clima-content">
+                    <div class="empty-clima-content">
                         <p class="empty-clima-text">
                             Añade tu primer viaje y descubre qué tiempo hace allí
                         </p>
                         <a href="viajes.html" class="boton-clima">Ir a viajes</a>
-                    </section>
+                    </div>
                 </section>
 
+                <!-- Contenido de la tarjeta si hay ningún viaje creado -->
                 <section id="con-viajes" class="clima-viajes hidden">
+                    <!-- En base a la información que el usuario introduzca en el apartado de viajes, en el JS de clima, 
+                         se van creando tarjetas con diferentes elementos. -->
                     <div class="viajes-lista d-flex flex-column gap-4 mt-4" id="viajesLista"></div>
                 </section>
+
             </div>
+
         </section>
 
     </main>

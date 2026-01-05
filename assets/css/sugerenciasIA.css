@@ -251,30 +251,7 @@ body {
 
 /* Mobile Responsiveness */
 
-@media (max-width: 430px) {
-
-    .header-container {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
-
-    .header-container img {
-        width: 180px;
-    }
-}
-
 @media (max-width: 900px) {
-    .header-container {
-        flex-direction: column;
-        text-align: center;
-        gap: 20px;
-    }
-
-    .header-container nav {
-        flex-direction: column;
-        gap: 20px;
-    }
 
     .chat-bot {
         width: 90%;
@@ -283,16 +260,6 @@ body {
 }
 
 @media (max-width: 430px) {
-
-    .header-container {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
-
-    .header-container img {
-        width: 180px;
-    }
 
     .notebook-wrapper {
         min-width: 860px;

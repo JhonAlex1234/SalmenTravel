@@ -1,6 +1,3 @@
-    /* ---------------------------------- */
-    /* RESET + BASE                       */
-    /* ---------------------------------- */
     * {
         padding: 0;
         margin: 0;
@@ -13,9 +10,8 @@
         background-color: #EDE5D0;
     }
 
-    /* ---------------------------------- */
-    /* HEADER DE PÁGINA  */
-    /* ---------------------------------- */
+    
+    /* HEADER DE PÁGINA */
     .clima-section {
         max-width: 1400px;
         margin: 60px auto 80px auto;
@@ -45,10 +41,7 @@
         padding: 40px 30px 60px 30px;
     }
 
-
-    /* ---------------------------------- */
-    /* ESTADO VACÍO - NO HAY VIAJES       */
-    /* ---------------------------------- */
+    /* ESTADO VACÍO - NO HAY VIAJES */
     .empty-clima {
         max-width: 980px;
         margin: 30px auto 0 auto;
@@ -92,16 +85,14 @@
         box-shadow: 6px 6px 18px rgba(0, 0, 0, 0.2);
     }
 
-    /* ---------------------------------- */
-    /* ESTADO CON VIAJES                  */
-    /* ---------------------------------- */
+    /* ESTADO CON VIAJES */
     .clima-viajes {
         background: transparent;
         padding: 30px;
         height: 520px;
     }
 
-    /* LISTA  */
+    /* LISTA */
     .viajes-lista {
         max-height: 820px;
         overflow-y: auto;
@@ -186,9 +177,7 @@
         display: none;
     }
 
-    /* ---------------------------------- */
-    /* SCROLL PERSONALIZADO VIAJES        */
-    /* ---------------------------------- */
+    /* SCROLL PERSONALIZADO PARA HACER LA WEB AESTHETIC, dependiendo del navegador: */
 
     /* Firefox */
     .viajes-lista {
@@ -216,14 +205,12 @@
         background-color: #b8a88a;
     }
 
+    /* PARA HACER LA WEB RESPONSIVE: */
 
-    /* ---------------------------------- */
-    /* RESPONSIVE                         */
-    /* ---------------------------------- */
     @media (max-width: 900px) {
 
         .clima-section {
-            margin: 40px 20px 60px 20px;
+            margin: 40px 20px 60px;
             border-radius: 18px;
         }
 
@@ -236,7 +223,7 @@
         }
 
         .clima-viajes {
-            height: 60vh;
+            min-height: 60vh;
             padding: 20px;
         }
 
@@ -252,10 +239,12 @@
         .viaje-fechas {
             font-size: 18px;
             top: 32px;
+            padding: 6px 18px;
         }
 
         .viaje-contenido {
-            padding: 4px 40px;
+            padding: 8px 40px;
+            gap: 32px;
         }
 
         .viaje-destino {
@@ -266,7 +255,8 @@
     @media (max-width: 430px) {
 
         .clima-section {
-            margin: 30px 12px 50px 12px;
+            width: calc(100% - 24px);
+            margin: 30px auto 50px;
             border-radius: 16px;
         }
 
@@ -283,12 +273,12 @@
         }
 
         .clima-viajes {
-            height: 55vh;
+            min-height: 55vh;
             padding: 14px;
         }
 
         .viaje-card {
-            padding: 18px 14px 14px;
+            padding: 16px 14px 14px;
             border-radius: 16px;
         }
 
@@ -297,14 +287,21 @@
         }
 
         .viaje-fechas {
-            font-size: 15px;
-            padding: 4px 14px;
-            top: 26px;
+            position: static;
+            transform: none;
+            margin: 0 auto 10px auto;
+            max-width: 100%;
+            white-space: normal;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.2;
         }
 
         .viaje-contenido {
+            margin-top: 10px;
             padding: 0;
-            gap: 12px;
+            gap: 14px;
+            justify-content: center;
         }
 
         .viaje-flag {
@@ -314,5 +311,6 @@
 
         .viaje-destino {
             font-size: 24px;
+            text-align: center;
         }
     }
