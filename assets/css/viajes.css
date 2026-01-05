@@ -201,22 +201,40 @@ body {
   display: flex;
   gap: 20px;
   justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  z-index: 2;
 }
+
 
 .acciones button {
   background: none;
   border: none;
-  font-size: 1px;
-  padding: 10px;
-  opacity: 0.3;
-  scale: 4.0;
-  transition: opacity 0.2s ease;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+
+  opacity: 0.45;
+  cursor: pointer;
+
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .acciones button:hover {
-  scale: 4.1;
   opacity: 1;
+  transform: translateY(-1px);
 }
+
+/* Tamaño del icono */
+.acciones button img {
+  width: 30px;
+  height: 30px;
+  display: block;
+  pointer-events: none;
+}
+
 
 .tabla-scroll {
   overflow-x: auto;

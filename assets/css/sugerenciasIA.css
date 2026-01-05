@@ -111,22 +111,53 @@ body {
     justify-content: flex-start;
 }
 
+/* --- CABECERA DEL CHAT*/
 .chat-header {
     background-color: #B86954;
     color: white;
     width: 100%;
-    padding: 15px;
+    min-height: 70px;
+    padding: 0 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-family: "Londrina Solid", sans-serif;
-    font-size: 24px;
+    font-size: 26px;
     flex-shrink: 0;
 }
 
+.chat-header h3 {
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    transform: translateY(5px);
+}
+
+.chat-header .close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    transform: translateY(-5px);
+}
+
+.chat-header .close-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
 .header-container nav a:hover{
-  transform:scale(1.06);
-  text-decoration:underline;
+    transform:scale(1.06);
+    text-decoration:underline;
 }
 
 .chat-body {

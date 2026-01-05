@@ -113,8 +113,18 @@ function createTravelRow(travel) {
   });
 
   // Click delete/edit
-  deleteBtn.addEventListener("click", (e) => {
+  deleteBtn.addEventListener("click", async (e) => {
     e.stopPropagation();
+
+    const ok = await uiConfirm("¿Seguro que quieres eliminar este viaje?", {
+      title: "Eliminar viaje",
+      type: "warning",
+      okText: "Sí, eliminar",
+      cancelText: "Cancelar"
+    });
+
+    if (!ok) return;
+
     deleteTravel(travel.id);
   });
 
