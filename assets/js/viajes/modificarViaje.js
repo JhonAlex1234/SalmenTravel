@@ -12,7 +12,26 @@ function getTravels() {
 }
 
 function saveTravels(travels) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(travels));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(travels));
+    return true;
+  } catch (error) {
+    if (error.name === "QuotaExceededError") {
+      uiAlert(
+        "No hay suficiente espacio para guardar el viaje.\n\n" +
+          "La imagen de portada ocupa demasiado espacio.\n" +
+          "Por favor, prueba con otra imagen.",
+        { title: "Sin espacio", type: "error" }
+      );
+    } else {
+      console.error(error);
+      uiAlert("Ha ocurrido un error inesperado al guardar el viaje.", {
+        title: "Error",
+        type: "error",
+      });
+    }
+    return false;
+  }
 }
 
 function isValidUrl(text) {

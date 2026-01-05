@@ -32,14 +32,15 @@ body {
      MAIN CONTENT
 ========================================= */
 .content {
-    margin: 80px;
+    margin: 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
 .content .Título h1 {
-    font-size: 70px;
+    font-weight: 400;
+    font-size: 64px;
 }
 
 /* =========================================

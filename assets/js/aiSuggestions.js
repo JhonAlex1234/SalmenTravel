@@ -77,27 +77,52 @@ async function sendMessage() {
 }
 
 function addMessageToUI(text, sender) {
-    const div = document.createElement('div');
-    div.classList.add('message', sender);
+    // Contenedor principal del mensaje
+    const messageDiv = document.createElement("div");
+    messageDiv.classList.add("message", sender);
 
-    // Parsear Markdown (negritas, listas, etc.)
-    let formattedText;
+    // Contenedor del contenido del mensaje
+    const contentDiv = document.createElement("div");
+    contentDiv.classList.add("message-content");
+
+    // Parsear Markdown, que devuelve HTML
+    let parsedContent;
     try {
-        formattedText = parse(text); 
-    } catch (e) {
-        formattedText = text.replace(/\n/g, '<br>');
+        parsedContent = parse(text);
+    } catch (error) {
+        parsedContent = text;
     }
 
-    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    // Insertar el contenido parseado como nodos reales
+    const tempWrapper = document.createElement("div");
+    tempWrapper.innerHTML = parsedContent;
 
-    div.innerHTML = `
-        <div class="message-content">${formattedText}</div>
-        <span class="timestamp">${time}</span>
-    `;
-    
-    chatWindow.appendChild(div);
+    while (tempWrapper.firstChild) {
+        contentDiv.appendChild(tempWrapper.firstChild);
+    }
+
+    // Timestamp
+    const timeSpan = document.createElement("span");
+    timeSpan.classList.add("timestamp");
+
+    const time = new Date().toLocaleTimeString("es-ES", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+    timeSpan.textContent = time;
+
+    // Ensamblar mensaje
+    messageDiv.appendChild(contentDiv);
+    messageDiv.appendChild(timeSpan);
+
+    // Se inserta el mensaje antes del typing indicator
+    chatWindow.insertBefore(messageDiv, typingIndicator);
+
+    // Scroll automático al final
     chatWindow.scrollTop = chatWindow.scrollHeight;
 }
+
 
 // --- EVENT LISTENERS ---
 

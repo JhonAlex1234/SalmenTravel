@@ -14,7 +14,7 @@ body {
 
 /* --- HEADER --- */
 .content {
-    margin: 80px;
+    margin: 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -27,7 +27,9 @@ body {
 }
 
 .content .Título h1 {
-    font-size: 70px;
+    margin-top: 2px;
+    font-weight: 400;
+    font-size: 64px;
     font-family: "Londrina Solid", sans-serif;
 }
 
@@ -107,8 +109,11 @@ body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 4px solid #B86954;
     justify-content: flex-start;
+    /* Ponemos un outline y outline-offset, para que no quede un espacio blanco entre
+    el header del teléfono y el borde*/
+    outline: 4px solid #B86954;
+    outline-offset: -4px;
 }
 
 /* --- CABECERA DEL CHAT*/
@@ -174,7 +179,7 @@ body {
 /* --- MESSAGE BUBBLES --- */
 .message {
     max-width: 85%;
-    padding: 10px 14px;
+    padding: 8px 14px;
     border-radius: 12px;
     font-size: 15px;
     line-height: 1.4;
@@ -195,7 +200,13 @@ body {
 .introduction {
     font-weight: 700;
     color: #B86954;
+    padding-top: 4px;
 }
+
+.message p {
+    margin: 0 0 6px 0;
+}
+
 
 /* User Message Style */
 .message.user {
@@ -234,6 +245,9 @@ body {
     font-style: italic;
     background-color: #f2efe9;
     display: none;
+    width: 100%;              
+    text-align: center;       
+    align-self: stretch;      
 }
 
 /* Chat Footer */
