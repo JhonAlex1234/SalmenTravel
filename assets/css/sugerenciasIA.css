@@ -21,7 +21,6 @@ body {
 }
 
 .content .Título {
-    font-size: 40px;
     font-family: "Londrina Solid", sans-serif;
     margin-bottom: 20px;
 }
@@ -30,7 +29,6 @@ body {
     margin-top: 2px;
     font-weight: 400;
     font-size: 64px;
-    font-family: "Londrina Solid", sans-serif;
 }
 
 /* --- 3D FLIP CONTAINER SETUP --- */
