@@ -29,7 +29,7 @@ function showTravelHeader(travel) {
         `Mi viaje a ${travel.destino} - ${capitalizar(travel.pais)}`;
 
     const img = document.querySelector(".flag-grande");
-    img.src = travel.portada ? travel.portada : "../assets/images/placeholder-trip.png";
+    img.src = travel.portada ? travel.portada : "../assets/images/SalmenTravelLogoNaranja.png";
     img.alt = `Portada de ${travel.destino}`;
 
     document.querySelector(".fechasViaje").textContent =

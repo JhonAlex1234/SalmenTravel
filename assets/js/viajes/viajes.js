@@ -69,7 +69,7 @@ function createTravelRow(travel) {
 
   const flag = document.createElement("img");
   flag.className = "flag";
-  flag.src = travel.portada || "assets/images/placeholder-trip.png";
+  flag.src = travel.portada || "assets/images/SalmenTravelLogoNaranja.png";
   flag.alt = `Portada de ${travel.destino}`;
 
   const strong = document.createElement("strong");

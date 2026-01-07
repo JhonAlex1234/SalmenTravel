@@ -19,47 +19,6 @@ main {
 }
 
 /* =========================
-   HEADER
-   ========================= */
-header {
-  background-color: #6C8E6B;
-  width: 100%;
-  height: 120px;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, .03);
-}
-
-.header-container {
-  height: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 40px 60px;
-}
-
-.header-container img {
-  width: 200px;
-  object-fit: contain;
-}
-
-.header-container nav {
-  display: flex;
-  gap: 70px;
-  align-items: center;
-}
-
-.header-container nav a {
-  font-size: 34px;
-  text-decoration: none;
-  color: #ffffff;
-  font-family: "Londrina Solid", sans-serif;
-}
-
-.header-container nav a:hover {
-  transform: scale(1.06);
-  text-decoration: underline;
-}
-
-/* =========================
    BOTÓN VOLVER
    ========================= */
 .volver {
@@ -638,14 +597,6 @@ header {
     margin-left: 0px;
   }
 
-  .header-container nav {
-    display: none;
-  }
-
-  .menu-icon {
-    display: block;
-  }
-
   .day-detail {
     padding: 14px 12px 8px;
   }
@@ -714,16 +665,6 @@ header {
     font-size: 34px;
     text-align: center;
     margin-left: 0px;
-  }
-
-  .header-container {
-    flex-direction: column;
-    gap: 20px;
-    text-align: center;
-  }
-
-  .header-container img {
-    width: 180px;
   }
 
   .day-detail-inner {

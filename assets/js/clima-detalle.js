@@ -127,34 +127,49 @@ function pintarProximosDias(data) {
     container.innerHTML = "";
 
     const hoyTexto = new Date().toDateString();
-    const dias = [];
-    // Se crea esta variable para evitar repetir días:
-    const diasVistos = new Set();
+
+    // Objeto donde se agruparán las predicciones por día
+    const diasMap = {};
 
     // Bucle que se encarga de recorrer la lista de predicciones (cada 3 horas)
     for (const item of data.list) {
         const fecha = new Date(item.dt * 1000);
         const diaTexto = fecha.toDateString();
 
-        // Condición que excluye el día de hoy y evita repetir días.
-        if (diaTexto !== hoyTexto && !diasVistos.has(diaTexto)) {
-            diasVistos.add(diaTexto);
-            dias.push(item);
+        // Condición que excluye el día de hoy
+        if (diaTexto === hoyTexto) continue;
+
+        // Si el día aún no existe en el objeto, se inicializa
+        if (!diasMap[diaTexto]) {
+            diasMap[diaTexto] = {
+                fecha,
+                tempsMin: [],
+                tempsMax: [],
+                weather: item.weather[0]
+            };
         }
 
-        // Se obtiene la predicción de 4 días.
-        if (dias.length === 4) break;
+        // Se almacenan las temperaturas mínimas y máximas de cada franja horaria
+        diasMap[diaTexto].tempsMin.push(item.main.temp_min);
+        diasMap[diaTexto].tempsMax.push(item.main.temp_max);
     }
+
+    // Se convierten los días agrupados en un array y se seleccionan solo 4 días
+    const dias = Object.values(diasMap).slice(0, 4);
 
     // Se crea una tarjeta por cada día seleccionado
     dias.forEach(dia => {
-        const fecha = new Date(dia.dt * 1000);
+
         const nombreDia = capitalizar(
-            fecha.toLocaleDateString("es-ES", { weekday: "long" })
+            dia.fecha.toLocaleDateString("es-ES", { weekday: "long" })
         );
 
-        const descripcion = dia.weather[0].description;
-        const iconFile = ICON_MAP[dia.weather[0].icon] || "nubes.png";
+        const descripcion = dia.weather.description;
+        const iconFile = ICON_MAP[dia.weather.icon] || "nubes.png";
+
+        // Se calculan la temperatura mínima y máxima reales del día.
+        const min = Math.round(Math.min(...dia.tempsMin));
+        const max = Math.round(Math.max(...dia.tempsMax));
 
         // Tarjeta principal
         const card = document.createElement("div");
@@ -182,7 +197,7 @@ function pintarProximosDias(data) {
         // Temperaturas
         const temp = document.createElement("p");
         temp.classList.add("dia-temp");
-        temp.textContent = `${Math.round(dia.main.temp_min)}° - ${Math.round(dia.main.temp_max)}°`;
+        temp.textContent = `${min}° - ${max}°`;
 
         // Ensamblaje de la tarjeta
         inner.appendChild(img);
