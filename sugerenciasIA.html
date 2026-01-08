@@ -28,6 +28,18 @@
 
     <!-- JS -->
     <script src="assets/js/menuArriba.js" type="module"></script>
+    
+    <script type="importmap">
+        {
+            "imports": {
+            "@google/generative-ai": "https://esm.run/@google/generative-ai",
+            "marked": "https://esm.run/marked"
+            }
+        }
+    </script>
+
+    <script type="module" src="./assets/js/aiSuggestions.js"></script>
+
 </head>
 
 <body>
@@ -78,7 +90,7 @@
                 <div class="chat-card" id="chatCard">
 
                     <div class="card-face card-front">
-                        <button class="bot-button" onclick="toggleChat()">
+                        <button id="botButton" class="bot-button">
                             <img src="assets/images/Salmen_salmon1.gif" alt="Iniciar chat con IA">
                         </button>
                     </div>
@@ -86,7 +98,7 @@
                     <div class="card-face card-back">
                         <div class="chat-header">
                             <h3>Chat con Salmen</h3>
-                            <button class="close-btn" onclick="toggleChat()"><img src="assets/images/x_cerrar_menu.png"
+                            <button id="closeButton" class="close-btn"><img src="assets/images/x_cerrar_menu.png"
                                     alt="Cerrar chat"></button>
                         </div>
 
@@ -116,24 +128,6 @@
         </div>
     </main>
 
-    <script type="importmap">
-        {
-            "imports": {
-            "@google/generative-ai": "https://esm.run/@google/generative-ai",
-            "marked": "https://esm.run/marked"
-            }
-        }
-    </script>
-
-    <script type="module" src="./assets/js/aiSuggestions.js"></script>
-
-    <script>
-        function toggleChat() {
-            const card = document.getElementById('chatCard');
-            card.classList.toggle('is-flipped');
-        }
-        window.toggleChat = toggleChat;
-    </script>
 </body>
 
 </html>

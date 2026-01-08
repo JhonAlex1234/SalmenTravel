@@ -92,7 +92,7 @@ const setupForm = () => {
 
         } catch (error) {
             // Gestionar errores
-            console.error('EmailJS Error:', error);
+            // console.error('EmailJS Error:', error);
             formStatus.textContent = 'Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.';
             formStatus.style.color = '#B86954'; // Match site error/red color
         } finally {

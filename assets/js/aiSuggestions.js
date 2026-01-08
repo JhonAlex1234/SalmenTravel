@@ -69,7 +69,7 @@ async function sendMessage() {
         addMessageToUI(responseText, 'ai');
 
     } catch (error) {
-        console.error("Error:", error);
+        // console.error("Error:", error);
         typingIndicator.style.display = 'none';
         sendBtn.disabled = false;
         addMessageToUI("⚠️ Lo siento, tuve un problema de conexión. Inténtalo de nuevo.", 'ai');
@@ -133,3 +133,15 @@ userInput.addEventListener('keypress', (event) => {
         sendMessage();
     }
 });
+
+
+const botButton = document.getElementById("botButton");
+const closeButton = document.getElementById("closeButton");
+
+function toggleChat() {
+    const card = document.getElementById('chatCard');
+    card.classList.toggle('is-flipped');
+}
+
+botButton.addEventListener("click", e => toggleChat())
+closeButton.addEventListener("click", e => toggleChat())
