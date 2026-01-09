@@ -133,3 +133,14 @@ userInput.addEventListener('keypress', (event) => {
         sendMessage();
     }
 });
+
+const buttonOpen = document.getElementById('buttonOpen');
+const buttonClose = document.getElementById('buttonClose');
+
+function toggleChat() {
+    const card = document.getElementById('chatCard');
+    card.classList.toggle('is-flipped');
+}
+
+buttonOpen.addEventListener('click',  toggleChat);
+buttonClose.addEventListener('click', toggleChat);

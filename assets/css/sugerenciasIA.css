@@ -33,8 +33,8 @@ body {
 
 /* --- 3D FLIP CONTAINER SETUP --- */
 .chat-bot {
-    width: 350px;
-    height: 500px;
+    width: 500px;
+    height: 600px;
     perspective: 1000px;
     position: relative;
     z-index: 10;
@@ -108,8 +108,6 @@ body {
     flex-direction: column;
     overflow: hidden;
     justify-content: flex-start;
-    /* Ponemos un outline y outline-offset, para que no quede un espacio blanco entre
-    el header del teléfono y el borde*/
     outline: 4px solid #B86954;
     outline-offset: -4px;
 }
@@ -145,7 +143,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 40px;
     height: 40px;
     transform: translateY(-5px);
@@ -172,6 +169,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    width: 100%;
+    
 }
 
 /* --- MESSAGE BUBBLES --- */
