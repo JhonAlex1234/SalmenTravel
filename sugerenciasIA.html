@@ -30,13 +30,13 @@
     <script src="assets/js/menuArriba.js" type="module"></script>
 
     <script type="importmap">
-            {
-                "imports": {
-                "@google/generative-ai": "https://esm.run/@google/generative-ai",
-                "marked": "https://esm.run/marked"
-                }
+        {
+            "imports": {
+            "@google/generative-ai": "https://esm.run/@google/generative-ai",
+            "marked": "https://esm.run/marked"
             }
-        </script>
+        }
+    </script>
 
     <script type="module" src="./assets/js/aiSuggestions.js"></script>
 
@@ -90,7 +90,7 @@
                 <div class="chat-card" id="chatCard">
 
                     <div class="card-face card-front">
-                        <button id="buttonOpen" class="bot-button">
+                        <button id="botButton" class="bot-button">
                             <img src="assets/images/Salmen_salmon1.gif" alt="Iniciar chat con IA">
                         </button>
                     </div>
@@ -98,7 +98,7 @@
                     <div class="card-face card-back">
                         <div class="chat-header">
                             <h3>Chat con Salmen</h3>
-                            <button id="buttonClose" class="close-btn"><img src="assets/images/x_cerrar_menu.png"
+                            <button id="closeButton" class="close-btn"><img src="assets/images/x_cerrar_menu.png"
                                     alt="Cerrar chat"></button>
                         </div>
 
@@ -128,12 +128,6 @@
         </div>
     </main>
 
-
-
-
-
-
-    </script>
 </body>
 
 </html>

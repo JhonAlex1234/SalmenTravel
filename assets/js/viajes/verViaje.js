@@ -1,43 +1,64 @@
+// Al entrar al html cargar el viaje
 document.addEventListener("DOMContentLoaded", cargarViaje);
 
+// Clave en donde se guarda los viajes en el LocalStorage
 const STORAGE_KEY = "viajes";
 
+// Estado de la vista
 const uiState = {
     travel: null,
     mode: "days",
     dayIndex: 0
 };
 
+// Función que carga el viaje seleccionado
 function cargarViaje() {
+    // Se lee el id del viaje seleccionado
     const id = localStorage.getItem("viajeSeleccionado");
-    if (!id) return;
+    if (!id) return;    
 
+    // Se busca el viaje con ese id en el LocalStorage
     const viajes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     const travel = viajes.find((v) => v.id === id);
     if (!travel) return;
 
+    // Se guarda el viaje en el estado global de la pantalla
     uiState.travel = travel;
 
+    // Mostramos los detalles del viaje
+
+    // Mostramos el header del viaje
     showTravelHeader(travel);
+
+    // Renderizamos la sección de la vista de días y actividades
     renderActivitiesSection();
+
+    // Botones de editar y borrar viaje
     wireEditDeleteButtons(travel.id);
+
+    // Conectar los EventListeners
     initActivityModalEvents();
 }
 
+// Cargamos el header con los datos del viaje
 function showTravelHeader(travel) {
+    // Colocamos la ciudad y país del destino
     document.querySelector(".tituloViaje").textContent =
         `Mi viaje a ${travel.destino} - ${capitalizar(travel.pais)}`;
 
+    // Aquí pondremos la portada de viaje que ha seleccionado el usuario, en caso de no haber portada, ponemos nuestra mascota
     const img = document.querySelector(".flag-grande");
     img.src = travel.portada ? travel.portada : "../assets/images/SalmenTravelLogoNaranja.png";
     img.alt = `Portada de ${travel.destino}`;
 
+    // Aquí colocamos las fechas dentro del contenedor en el formato de DÍA/MES/AÑO
     document.querySelector(".fechasViaje").textContent =
         `${formatDate(travel.fechaInicio)} - ${formatDate(travel.fechaFin)}`;
 
     document.querySelector(".ciudad").textContent = travel.destino;
 }
 
+// 
 function renderActivitiesSection() {
     const container = document.getElementById("activitiesContent");
     if (!container || !uiState.travel) return;
