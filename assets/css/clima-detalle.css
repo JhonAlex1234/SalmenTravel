@@ -3,7 +3,6 @@
         margin: 0;
         box-sizing: border-box;
         transition: all 0.3s ease;
-        cursor: url("../images/pluma.png"), auto;
     }
 
     body {
@@ -11,9 +10,7 @@
         font-family: "Londrina Solid";
     }
 
-    /* ---------------------------------- */
-    /* BOTÓN VOLVER                       */
-    /* ---------------------------------- */
+    /* --- BOTÓN VOLVER --- */
     .volver-btn {
         display: inline-flex;
         align-items: center;
@@ -39,9 +36,7 @@
         box-shadow: 6px 6px 18px rgba(0, 0, 0, 0.25);
     }
 
-    /* ---------------------------------- */
-    /* CONTENEDOR PRINCIPAL               */
-    /* ---------------------------------- */
+    /* --- CONTENEDOR PRINCIPAL --- */
     .detalle-clima {
         max-width: 1000px;
         margin: 20px auto 80px;
@@ -51,9 +46,7 @@
         overflow: hidden;
     }
 
-    /* ---------------------------------- */
-    /* HEADER CIUDAD                      */
-    /* ---------------------------------- */
+    /* --- HEADER CIUDAD --- */
     .detalle-header {
         background: #B86954;
         padding: 24px 0;
@@ -65,9 +58,7 @@
         color: white;
     }
 
-    /* ---------------------------------- */
-    /* CLIMA DE HOY                       */
-    /* ---------------------------------- */
+    /* --- CLIMA DE HOY --- */
     .clima-hoy {
         display: flex;
         justify-content: center;
@@ -125,9 +116,7 @@
         color: #000;
     }
 
-    /* ---------------------------------- */
-    /* WASHI TAPE                         */
-    /* ---------------------------------- */
+    /* --- WASHI TAPE --- */
     .washi {
         position: absolute;
         width: 120px;
@@ -148,9 +137,7 @@
         transform: rotate(-35deg);
     }
 
-    /* ---------------------------------- */
-    /* PRÓXIMOS DÍAS                      */
-    /* ---------------------------------- */
+    /* --- PRÓXIMOS DÍAS --- */
     .clima-proximos {
         background: #EFE2C2;
         border-radius: 18px;
@@ -191,9 +178,7 @@
         border-radius: 10px;
     }
 
-    /* ---------------------------------- */
-    /* TARJETAS DE DÍAS                   */
-    /* ---------------------------------- */
+    /* --- TARJETAS DE DÍAS --- */
     .dia-card {
         flex: 0 0 auto;
         width: 240px;
@@ -246,9 +231,7 @@
         margin: 0;
     }
 
-    /* ---------------------------------- */
-    /* RESPONSIVE                         */
-    /* ---------------------------------- */
+    /* --- RESPONSIVE --- */
     @media (max-width: 900px) {
         .ciudad-nombre {
             font-size: 40px;

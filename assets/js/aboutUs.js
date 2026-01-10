@@ -44,7 +44,8 @@ const setupForm = () => {
     submitBtn.disabled = true;
     submitBtn.textContent = "Enviando...";
     formStatus.textContent = "";
-    formStatus.style.color = "black";
+    formStatus.className = "form-feedback";
+
 
     // Extraer datos del formulario
     const formData = new FormData(contactForm);
@@ -89,24 +90,42 @@ const setupForm = () => {
             ]);
 
             // Mensaje de que el envío fue exitoso
-            formStatus.textContent = '¡Mensaje enviado con éxito! Te contactaremos pronto.';
-            formStatus.style.color = 'green';
-            contactForm.reset(); // Resetar el formulario
+            formStatus.textContent = "✨ ¡Mensaje enviado con éxito! ✨ Te contactaremos pronto ✈️❤️";
+
+            formStatus.classList.add("is-success", "show");
+            contactForm.reset();
+
+            // Se oculta automáticamente después de 3 segundos.
+            setTimeout(() => {
+              formStatus.classList.remove("show");
+              formStatus.textContent = "";
+            }, 3000);
+
 
         } catch (error) {
             // Gestión de errores.
             // console.error('EmailJS Error:', error);
-            formStatus.textContent = 'Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.';
-            formStatus.style.color = '#B86954'; // Match site error/red color
+
+            // Mensaje que informa al usuario por si hay algún error.
+            formStatus.textContent = "Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo 😔🙏🏻";
+            formStatus.classList.add("is-error", "show");
+
+            // Se oculta automáticamente después de 4 segundos.
+            setTimeout(() => {
+              formStatus.classList.remove("show");
+              formStatus.textContent = "";
+            }, 4000);
+
+
         } finally {
-            // Resetear el estado del botón
+            // Se reseta el estado del botón.
             submitBtn.disabled = false;
             submitBtn.textContent = 'Enviar Mensaje';
         }
     });
 };
 
-// Inicializar el formulario cuando el DOM esté listo
+// Se inicializa el formulario cuando el DOM esté listo
 document.addEventListener("DOMContentLoaded", () => {
   if (contactForm) {
     setupForm();

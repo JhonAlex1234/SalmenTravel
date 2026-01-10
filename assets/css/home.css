@@ -3,7 +3,6 @@
         margin: 0;
         box-sizing: border-box;
         transition: all 0.3s ease;
-        cursor: url("../images/pluma.png"), auto;
     }
 
     body {
@@ -241,6 +240,8 @@
         transform: translateX(-50%);
         border-bottom: 3px solid rgba(0, 0, 0, 0.08);
     }
+
+    /* PARA HACER LA WEB RESPONSIVE: */
 
     @media (max-width: 900px) {
 

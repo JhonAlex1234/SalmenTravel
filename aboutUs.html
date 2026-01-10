@@ -73,9 +73,10 @@
         <section class="content">
 
             <div class="Título">
-                <h1>Quiénes somos</h1>
+                <h1> Quiénes somos </h1>
             </div>
 
+            <!-- Zona de navegación del usuario por el apartado de About Us. -->
             <nav class="NavAU">
                 <a href="#about-section"><button>About Us</button></a>
                 <a href="#mission-section"><button>Misión y Visión</button></a>
@@ -83,6 +84,7 @@
                 <a href="#contact-section"><button>¡Contáctanos!</button></a>
             </nav>
 
+            <!-- Sección del About Us en donde se introduce al usuario a SalmenTravel+ -->
             <section class="info-card" id="about-section">
                 <div class="card-header">
                     <h2>Nuestro viaje con SalmenTravel+</h2>
@@ -97,9 +99,10 @@
                 </div>
             </section>
 
+            <!-- Sección del About Us en donde se introduce al usuario a la misión y visión de SalmenTravel+. -->
             <section class="info-card" id="mission-section">
                 <div class="card-header">
-                    <h2>Misión y Visión SalmenTravel+</h2>
+                    <h2> Misión y Visión SalmenTravel+ </h2>
                 </div>
                 <div class="card-body gap-20">
                     <div class="mission-card">
@@ -107,7 +110,7 @@
                             <h3>Misión</h3>
                         </div>
                         <div class="mission-text">
-                            <p>Ayudarte a organizar tus aventuras de forma sencilla, creativa y personalizada.</p>
+                            <p> Ayudarte a organizar tus aventuras de forma sencilla, creativa y personalizada. </p>
                         </div>
                     </div>
 
@@ -116,12 +119,13 @@
                             <h3>Visión</h3>
                         </div>
                         <div class="vision-text">
-                            <p>Inspirar a más viajeros a descubrir el mundo con curiosidad y sin complicaciones.</p>
+                            <p> Inspirar a más viajeros a descubrir el mundo con curiosidad y sin complicaciones. </p>
                         </div>
                     </div>
                 </div>
             </section>
 
+            <!-- Sección del About Us en donde se introduce al usuario al equipo de SalmenTravel+. -->
             <section class="info-card" id="team-section">
                 <div class="card-header">
                     <h2>Nuestro Equipo</h2>
@@ -157,16 +161,16 @@
                 </div>
             </section>
 
-
+            <!-- Sección del About Us en donde se introduce al usuario a contactar con el equipo detrás de SalmenTravel+. -->
             <section class="info-card" id="contact-section">
                 <div class="card-header">
-                    <h2>¡Contacta con nosotros!</h2>
+                    <h2> ¡Contacta con nosotros! </h2>
                 </div>
                 <div class="card-body flex-col gap-20">
 
                     <div class="text-box">
-                        <p>Cuéntanos tus ideas o inquietudes, ¡nos encantará leerte! 💬✨</p>
-                        <p>El equipo de SalmenTravel+ responderá lo antes posible.</p>
+                        <p> Cuéntanos tus ideas o inquietudes, ¡nos encantará leerte! 💬✨ </p>
+                        <p> El equipo de SalmenTravel+ responderá lo antes posible. </p>
                     </div>
 
                     <section class="form-contact-us">
@@ -183,8 +187,8 @@
                             <label for="message">Mensaje</label>
                             <textarea id="message" name="message" required></textarea>
 
-                            <button type="submit">Enviar Mensaje</button>
-                            <div id="form-status"></div>
+                            <button type="submit" id="submit-btn">Enviar Mensaje</button>
+                            <div id="form-status" class="form-feedback"></div>
                         </form>
                     </section>
                 </div>
@@ -193,13 +197,11 @@
         </section>
     </main>
 
+    <!-- Botón para hacer que el usuario pueda ir arriba de la página en cualquier momento. -->
     <button class="back-to-top" aria-label="Volver arriba">
         <!-- Icono de flecha hacia arriba usando entidad HTML -->
         <p>&#8679;</p>
     </button>
-
-
-    <script src="./assets/js/aboutUs.js"></script>
 </body>
 
 </html>

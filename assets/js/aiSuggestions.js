@@ -102,7 +102,7 @@ async function sendMessage() {
         sendBtn.disabled = false;
 
         // Se muestra un mensaje de error en el chat.
-        addMessageToUI("⚠️ Lo siento, tuve un problema de conexión. Inténtalo de nuevo.", 'ai');
+        addMessageToUI("⚠️ Lo siento, tuve un problema de conexión. ⚠️ Inténtalo de nuevo.", 'ai');
     }
 }
 
