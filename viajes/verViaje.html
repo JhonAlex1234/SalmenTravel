@@ -38,23 +38,27 @@
     <!-- Modal Añadir Actividad -->
     <div id="activityModal" class="modal-overlay hidden" aria-hidden="true">
         <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <!-- Título del modal -->
             <h3 id="modalTitle" class="modal-title">Asigna una actividad</h3>
-
+            <!-- label del nombre de la actividad -->
             <label class="modal-label" for="modalActivityName">Nombre de la actividad</label>
             <input id="modalActivityName" type="text" class="modal-input" placeholder="Ej: Torre Eiffel">
 
+            <!-- Nueva fila del modal -->
             <div class="modal-row">
+                 <!-- En esta columna se coloca la hora de inicio -->
                 <div class="modal-col">
                     <label class="modal-label" for="modalHoraInicio">Hora de inicio</label>
                     <input id="modalHoraInicio" type="time" class="modal-input">
                 </div>
-
+                <!-- En esta otra se coloca la hora final -->
                 <div class="modal-col">
                     <label class="modal-label" for="modalHoraFin">Hora final</label>
                     <input id="modalHoraFin" type="time" class="modal-input">
                 </div>
             </div>
 
+            <!-- Botones de cancelar u añadir la actividad -->
             <div class="modal-actions">
                 <button type="button" id="modalCancel" class="modal-btn cancel">Cancelar</button>
                 <button type="button" id="modalSave" class="modal-btn save">Añadir actividad</button>
@@ -97,46 +101,58 @@
         </section>
     </header>
 
+    <!-- CONTENIDO PRINCIPAL DE LA PÁGINA -->
     <main class="py-5">
         <div class="container">
 
+            <!-- Botón para volver a la página de viajes -->
             <a href="../viajes.html" class="volver mb-4 d-inline-flex align-items-center gap-2">
                 <img src="../assets/images/back_2099238.png" alt="">
                 Volver a tus viajes
             </a>
 
+            <!-- CARD DE VIAJE -->
             <section class="tarjetaViaje p-4">
 
-
+                <!-- HEADER DEL VIAJE -->
                 <section class="tarjetaTitulo row align-items-center g-4 mb-4">
+                    <!-- IMAGEN DE PORTDADA -->
                     <div class="col-12 col-md-auto d-flex justify-content-center">
                         <img class="flag-grande">
                     </div>
-
+                    <!-- TÍTULO DE VIAJE -->
+                     <!-- se modifica en el JavaScrpit -->
                     <div class="col-12 col-md">
                         <h1 class="tituloViaje mb-3">Mi viaje a París - Francia</h1>
                     </div>
-
+                    <!-- FECHAS DEL VIAJE -->
                     <div class="col-12 d-flex justify-content-center">
                         <div class="fechasViaje"></div>
                     </div>
                 </section>
 
+                <!-- SECCIÓN DE LAS ACTIVIDADES -->
                 <section class="container-fluid actividades-section">
 
+                    <!-- HEADER DE LAS ACTIVIDADES -->
+                     <!-- se modifica en el JavaScrpit -->
                     <div class="actividades-header text-center">
                         <h2>Actividades en <span class="ciudad"></span></h2>
                     </div>
-
+                    <!-- CONTENIDO DE LAS ACTIVIDADES -->
+                     <!-- se modifica en el JavaScrpit -->
                     <div id="activitiesContent" class="contenidoActividades">
                     </div>
                 </section>
 
+                <!-- BOTONES AL FINAL DE LA PÁGINA -->
                 <div class="accionesFinales d-flex flex-column flex-md-row justify-content-center gap-3 mt-4">
+                    <!-- BOTÓN PARA EDITAR VIAJE -->
                     <button class="editar">
                         <img src="../assets/images/pen.png" alt="">
                         Editar viaje
                     </button>
+                    <!-- BOTÓN PARA BORRAR VIAJE -->
                     <button class="eliminar">
                         <img src="../assets/images/trash.png" alt="">
                         Eliminar viaje

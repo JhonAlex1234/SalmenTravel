@@ -1,3 +1,6 @@
+/* =========================
+   BASE
+   ========================= */
 * {
   padding: 0;
   margin: 0;
@@ -25,6 +28,9 @@
   font-weight: 900
 }
 
+/* =========================
+   HEADER Y EL BODY
+   ========================= */
 header {
   background-color: #6C8E6B;
   width: 100%;
@@ -50,6 +56,9 @@ body {
   margin: 0 auto
 }
 
+/* =========================
+   TÍTULO DE LA PÁGINA
+   ========================= */
 .Título {
   margin-top: 2px;
   text-align: center
@@ -75,6 +84,9 @@ body {
   border: 1px solid rgba(0, 0, 0, .03);
 }
 
+/* =========================
+   BOTÓN CREAR VIAJE
+   ========================= */
 .botón {
   position: absolute;
   top: 18px;
@@ -105,6 +117,9 @@ body {
   filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .12));
 }
 
+/* =========================
+   CABECERA DE LAS COLUMNAS
+   ========================= */
 .columnasInfo {
   margin-top: 48px;
   padding: 10px 20px;
@@ -135,6 +150,10 @@ body {
   scrollbar-gutter: stable;
 }
 
+/* =========================
+   SCROLLBAR
+   ========================= */
+
 .InfoContenido::-webkit-scrollbar {
   width: 8px;
 }
@@ -157,6 +176,9 @@ body {
   line-height: 1.2;
 }
 
+/* =========================
+   FILAS DE VIAJES
+   ========================= */
 .travel-row {
   cursor: pointer;
 
@@ -197,6 +219,10 @@ body {
   font-size: 16px;
 }
 
+/* =========================
+   BOTONES DE ACCIONES DE VIAJE
+   ========================= */
+
 .acciones {
   display: flex;
   gap: 20px;
@@ -235,6 +261,9 @@ body {
   pointer-events: none;
 }
 
+/* =========================
+   SCROLLBAR DE LA TABLA
+   ========================= */
 
 .tabla-scroll {
   overflow-x: auto;

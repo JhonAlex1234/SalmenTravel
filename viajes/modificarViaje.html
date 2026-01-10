@@ -44,10 +44,12 @@
 <body>
     <header>
         <section class="header-container">
+            <!-- ICONO HAMBURGUESA (solo aparece en pantallas pequeñas) -->
             <div id="hamburguer" class="menu-icon">
                 <img src="../assets/images/hamburger_menu.png" alt="menú hamburguesa">
             </div>
 
+            <!-- NAV NORMAL (en tamaño móvil se oculta) -->
             <nav id="mainNav">
                 <a href="../home.html">Home</a>
                 <a href="../viajes.html">Viajes</a>
@@ -61,6 +63,7 @@
             </a>
         </section>
 
+        <!-- MENÚ DESPLEGABLE MÓVIL -->
         <section id="menu" class="mobile-menu">
             <button id="closeMenuButton" class="close-btn">
                 <img src="../assets/images/x_cerrar_menu.png" alt="Cerrar menú">
@@ -98,7 +101,8 @@
 
                             <div class="page-left-content">
 
-                                <!-- STEP 1 -->
+                                <!-- PRIMERA PARTE DEL FORMULARIO -->
+                                <!-- Formulario 1: Destino (izq) + Fechas (der) -->
                                 <form id="form1left" class="form-section step step-1">
                                     <div class="stack gap-12">
                                         <label for="destino" class="label">¿Adónde te gustaría ir?</label>
@@ -114,7 +118,8 @@
                                     <img class="plane" src="/assets/images/plane.png" alt="sello avión">
                                 </form>
 
-                                <!-- STEP 2 -->
+                                <!-- SEGUNDA PARTE DEL FORMULARIO -->
+                                <!-- Formulario 2: Lista del día (izq) + Añadir actividad (der) -->
                                 <form id="form2left" class="form-section step step-2 hidden" aria-live="polite">
                                     <div class="stack gap-12">
                                         <label for="diaSelect" class="label">Selecciona un día del viaje</label>
@@ -131,7 +136,8 @@
                                     </div>
                                 </form>
 
-                                <!-- STEP 3 -->
+                                <!-- TERCERA PARTE DEL FORMULARIO -->
+                                <!-- Formulario 3: Portada (izq) + Imagen de SalmenTravel (der) -->
                                 <form id="form3left" class="form-section step step-3 hidden">
                                     <div class="upload-area">
                                         <div class="upload-copy">
@@ -166,7 +172,7 @@
                         <!-- Página derecha -->
                         <section class="page-right">
 
-                            <!-- STEP 1 -->
+                            <!-- PRIMERA PARTE DEL FORMULARIO -->
                             <form id="form1right" class="form-section step step-1">
                                 <div class="stack gap-12">
                                     <label class="label">Fechas del viaje</label>
@@ -184,7 +190,7 @@
                                 </div>
                             </form>
 
-                            <!-- STEP 2 -->
+                            <!-- SEGUNDA PARTE DEL FORMULARIO -->
                             <form id="form2right" class="form-section step step-2 hidden">
                                 <div class="stack gap-12">
                                     <label for="activityName" class="label">Escribe una actividad</label>
@@ -211,7 +217,7 @@
                                 </div>
                             </form>
 
-                            <!-- STEP 3 -->
+                            <!-- TERCERA PARTE DEL FORMULARIO -->
                             <form id="form3right" class="form-section step step-3 hidden">
                                 <div class="stack gap-12">
                                     <div class="salmenTravelLogo">

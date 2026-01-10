@@ -97,7 +97,7 @@ main {
 }
 
 /* =========================
-   SECCIÓN ACTIVIDADES (wrapper general)
+   SECCIÓN ACTIVIDADES
    ========================= */
 .contenidoActividades {
   width: 100%;
@@ -249,7 +249,7 @@ main {
 }
 
 /* =========================
-   DAYS GRID (cards de días)
+   DAYS GRID
    ========================= */
 .days-wrapper {
   padding: 34px 24px 28px;
@@ -271,6 +271,12 @@ main {
   overscroll-behavior-x: contain;
 }
 
+.days-grid::before,
+.days-grid::after {
+  content: "";
+  flex: 1 0 0;
+}
+
 .days-grid::-webkit-scrollbar {
   height: 10px;
 }
@@ -286,7 +292,11 @@ main {
   background-clip: content-box;
 }
 
+/* =========================
+    BOTONES DE LOS DÍAS
+   ========================= */
 .day-card {
+  position: relative;
   flex: 0 0 auto;
   width: 100px;
   height: 120px;
@@ -315,11 +325,19 @@ main {
   text-transform: uppercase;
 }
 
-/* =========================================================
-   DETALLE DEL DÍA (Bootstrap-first)
-   - Aquí ya NO usamos grid/areas para responsive,
-     lo hace Bootstrap con row/col, gap, etc.
-   ========================================================= */
+.activity-stamp{
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(0%);
+  width: 50%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0.5;
+  rotate: 45deg;
+}
+
+
 .day-detail {
   padding: 18px 14px 10px;
 }
@@ -335,7 +353,9 @@ main {
   gap: 14px;
 }
 
-/* Pill del título */
+/* =========================
+   Actividades
+   ========================= */
 .day-title-pill {
   background: #B86954;
   color: #fff;
@@ -349,7 +369,7 @@ main {
   justify-self: center;
 }
 
-/* Zona lista + botón (en JS debería ser d-grid gap-3) */
+
 .day-list-area {
   background: transparent;
   padding: 0;
@@ -376,12 +396,10 @@ main {
   background: transparent;
 }
 
-/* Si usas Bootstrap list-group */
 .list-group {
   background: transparent;
 }
 
-/* Item list-group con tu skin */
 .list-group-item {
   background: #F6F1E7;
   border: 1px solid rgba(0, 0, 0, .06);
@@ -400,7 +418,6 @@ main {
   font-size: 14px;
   font-weight: 700;
   min-width: 0;
-  /* clave para truncar en flex */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -419,7 +436,7 @@ main {
   white-space: nowrap;
 }
 
-/* Botón eliminar (si lo convertiste a btn btn-link p-0) */
+/* Botón eliminar */
 .activity-delete {
   width: 34px;
   height: 34px;
@@ -442,7 +459,7 @@ main {
   transform: scale(1.06);
 }
 
-/* Botón añadir (centrado con Bootstrap: mx-auto / w-100 en móvil, etc.) */
+/* Botón añadir */
 .add-activity {
   border: 0;
   border-radius: 10px;
@@ -461,7 +478,7 @@ main {
   color: #fff;
 }
 
-/* Flechas */
+/* Botones Izquierda-Derecha */
 .nav-arrow {
   border: 0;
   background: transparent;
@@ -587,8 +604,6 @@ main {
 
 /* =========================
    RESPONSIVE
-   - Bootstrap ya cubre el layout.
-   - Aquí solo afinamos tamaños.
    ========================= */
 @media (max-width: 900px) {
   .tituloViaje {
@@ -640,11 +655,9 @@ main {
     padding-right: 4px;
   }
 
-  /* Mejor lectura en móvil: 2 líneas para el nombre */
   .activity-name {
     white-space: normal;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }

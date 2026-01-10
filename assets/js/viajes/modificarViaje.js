@@ -21,8 +21,8 @@ function saveTravels(travels) {
     if (error.name === "QuotaExceededError") {
       uiAlert(
         "No hay suficiente espacio para guardar el viaje.\n\n" +
-          "La imagen de portada ocupa demasiado espacio.\n" +
-          "Por favor, prueba con otra imagen.",
+        "La imagen de portada ocupa demasiado espacio.\n" +
+        "Por favor, prueba con otra imagen.",
         { title: "Sin espacio", type: "error" }
       );
     } else {
@@ -112,7 +112,7 @@ async function buscarCiudad(forceCity) {
     // Guardamos la respuesta de la API
     resultadosGeo = await res.json();
     lastCityQuery = ciudad;
-    
+
     // Rellenamos el select con los países que existen en la API
     rellenarSelectPaises(resultadosGeo);
 
@@ -371,6 +371,13 @@ function removeActivity(dayKey, activityId) {
   renderActivitiesList();
 }
 
+// Ayudar al usuario para mostrar una hora por defecto en el input de hora (inicio o fin) de una actividad
+function setDefaultTime(selector, hour) {
+  const el = $(selector);
+  if (!el) return;
+  if (!el.value) el.value = hour;
+}
+
 // Añadir una actividad al día seleccionado
 async function addActivity() {
   const name = $("#activityName")?.value?.trim() ?? "";
@@ -419,10 +426,12 @@ async function addActivity() {
   // Lo metemos en el array de actividades del día
   uiState.trip.activities[key].push(activity);
 
-  // Limpiamos los inputs
+  // Limpiamos los inputs y reestablecemos la hora por default
   $("#activityName").value = "";
   $("#horaInicio").value = "";
   $("#horaFin").value = "";
+  setDefaultTime("#horaInicio", "09:00");
+  setDefaultTime("#horaFin", "10:00");
 
   // Renderizamos nuevamente las actividades
   renderActivitiesList();
@@ -857,6 +866,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Pasamos al siguiente paso del formulario
     showStep(2);
     renderActivitiesList();
+    setDefaultTime("#horaInicio", "09:00");
+    setDefaultTime("#horaFin", "10:00");
   });
 
   // Eventos del paso 2

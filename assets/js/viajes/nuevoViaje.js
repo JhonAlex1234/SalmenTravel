@@ -17,8 +17,8 @@ function saveTravels(travels) {
       // Si se guarda información con mucho peso en memoria, le avisamos al usuario que no puede guardar el viaje
       uiAlert(
         "No hay suficiente espacio para guardar el viaje.\n\n" +
-          "La imagen de portada ocupa demasiado espacio.\n" +
-          "Por favor, prueba con otra imagen.",
+        "La imagen de portada ocupa demasiado espacio.\n" +
+        "Por favor, prueba con otra imagen.",
         { title: "Sin espacio", type: "error" }
       );
     } else {
@@ -173,7 +173,7 @@ function showStep(step) {
 
   const title = document.getElementById("pageTitle");
 
-   // Dependiendo del paso cambia el título de la página
+  // Dependiendo del paso cambia el título de la página
   if (step === 1) title.textContent = "Prepara tu viaje";
   else if (step === 2) title.textContent = "Añade actividades en tu viaje";
   else if (step === 3) title.textContent = "Añade tu portada";
@@ -289,12 +289,12 @@ async function validateStepOne() {
   // Generamos los días de viaje
   state.trip.days = getDateRange(startDate, endDate);
   state.trip.activities = {};
-  
+
   // Inicializar actividades, un array vacío por cada día
   state.trip.days.forEach((day) => {
     state.trip.activities[day.key] = [];
   });
-  
+
   // Rellenar el select de sías para el Paso 2 del formulario
   const select = $("#diaSelect");
   select.innerHTML = "";
@@ -379,6 +379,14 @@ function removeActivity(dayKey, activityId) {
   renderActivitiesList();
 }
 
+// Ayudar al usuario para mostrar una hora por defecto en el input de hora (inicio o fin) de una actividad
+function setDefaultTime(selector, hour) {
+  const el = $(selector);
+  if (!el) return;
+  if (!el.value) el.value = hour;
+}
+
+
 // Añadir una actividad al día seleccionado
 async function addActivity() {
   const name = $("#activityName").value.trim();
@@ -416,10 +424,12 @@ async function addActivity() {
   // Lo metemos en el array de actividades del día
   state.trip.activities[key].push(activity);
 
-  // Limpiamos los inputs
+  // Limpiamos los inputs y reestablecemos la hora por default
   $("#activityName").value = "";
   $("#horaInicio").value = "";
   $("#horaFin").value = "";
+  setDefaultTime("#horaInicio", "09:00");
+  setDefaultTime("#horaFin", "10:00");
 
   // Renderizamos nuevamente las actividades
   renderActivitiesList();
@@ -501,10 +511,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (await validateStepOne()) {
       showStep(2);
       renderActivitiesList();
+      setDefaultTime("#horaInicio", "09:00");
+      setDefaultTime("#horaFin", "10:00");
     }
   });
 
-  
+
   // Eventos del paso 2
   $("#diaSelect").addEventListener("change", renderActivitiesList);
   $("#addActivityButton").addEventListener("click", addActivity);

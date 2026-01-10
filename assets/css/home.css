@@ -275,3 +275,58 @@
             transform: scale(0.85);
         }
     }
+
+    /* Responsividad de la libreta */
+    @media (max-width: 700px) {
+
+        .notebook-scroll {
+            overflow-x: hidden;
+            overflow-y: visible;
+            justify-content: center;
+            padding-bottom: 0;
+        }
+
+
+        .notebook-wrapper {
+            width: 100%;
+            min-width: 0;
+            height: auto;
+            transform: none;
+        }
+
+        #cover-green,
+        #cover-light,
+        #cover-beige {
+            display: none;
+        }
+
+        #cover-top {
+            position: relative;
+            width: min(860px, 100%);
+            height: auto;
+            padding: 16px;
+        }
+
+        .pages-inside {
+            flex-direction: column;
+            height: auto;
+            gap: 18px;
+        }
+
+        .page-left,
+        .page-right {
+            width: 100%;
+            height: auto;
+            padding: 18px 16px;
+        }
+
+        .page-left {
+            border-right: none;
+            border-bottom: 2px dashed rgba(0, 0, 0, 0.10);
+            padding-bottom: 22px;
+        }
+
+        .page-right {
+            padding-top: 22px;
+        }
+    }

@@ -1,3 +1,6 @@
+/* =========================
+   OVERLAY DEL POP UP
+   ========================= */
 .ui-popup-overlay {
     position: fixed;
     inset: 0;
@@ -12,6 +15,9 @@
     display: none;
 }
 
+/* =========================
+   CARD DEL POP UP
+   ========================= */
 .ui-popup-card {
     width: min(460px, 92vw);
     background: #F6F1E7;
@@ -21,6 +27,9 @@
     padding: 18px 18px 16px;
 }
 
+/* =========================
+   TÍTULO DEL POP UP
+   ========================= */
 .ui-popup-title {
     font-family: "Chela One", cursive;
     font-size: 22px;
@@ -29,6 +38,9 @@
     color: #3c4c3a;
 }
 
+/* =========================
+   MENSAJE DEL POP UP
+   ========================= */
 .ui-popup-message {
     font-family: "Josefin Sans", sans-serif;
     font-size: 16px;
@@ -39,6 +51,9 @@
     white-space: pre-line;
 }
 
+/* =========================
+   BOTONES
+   ========================= */
 .ui-popup-actions {
     display: flex;
     justify-content: center;
