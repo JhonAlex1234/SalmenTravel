@@ -196,8 +196,20 @@ async function buscarCiudad() {
   // Si está vacío el input, no se hace nada
   if (!ciudad) return;
 
-  // Feedback de carga al usuario con bloqueo del select
-  select.innerHTML = "<option>Buscando países...</option>";
+  // Limpiamos opciones existentes
+  select.replaceChildren();
+
+  // Creamos la opción de "cargando"
+  const loadingOption = document.createElement("option");
+  loadingOption.value = "";
+  loadingOption.textContent = "Buscando países...";
+  loadingOption.disabled = true;
+  loadingOption.selected = true;
+
+  // La añadimos al select
+  select.appendChild(loadingOption);
+
+  // Bloqueamos el select mientras carga
   select.disabled = true;
 
   // Petición a OpenWeather con límite de 10 resultados
@@ -215,7 +227,7 @@ async function buscarCiudad() {
 // Construye el autocompletado para rellenar el select de países
 function rellenarSelectPaises(data) {
   const select = $("#paisDestino");
-  select.innerHTML = "";
+  select.replaceChildren();
   select.disabled = false;
 
   const defaultOption = document.createElement("option");
@@ -297,7 +309,7 @@ async function validateStepOne() {
 
   // Rellenar el select de sías para el Paso 2 del formulario
   const select = $("#diaSelect");
-  select.innerHTML = "";
+  select.replaceChildren();
 
   state.trip.days.forEach((day, i) => {
     const option = document.createElement("option");

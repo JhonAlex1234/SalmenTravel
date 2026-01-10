@@ -27,7 +27,7 @@ function pintarViajes(viajes) {
     // Variable que se usa como contenedor donde se van a insertar las tarjetas de viajes.
     const lista = document.getElementById("viajesLista");
     // Se limpia la lista, para evitar duplicados.
-    lista.innerHTML = "";  
+    lista.replaceChildren();
 
     // Se recorre el array de viajes.
     viajes.forEach(viaje => {

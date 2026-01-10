@@ -17,12 +17,12 @@
     font-family: "Chela One", cursive;
     font-size: 22px;
     color: #3c4c3a;
-    letter-spacing: .3px;
+    letter-spacing: 0.3px;
 }
 
 #confirmDestinoModal .btn-close {
     filter: invert(24%) sepia(6%) saturate(900%) hue-rotate(55deg) brightness(90%) contrast(88%);
-    opacity: .9;
+    opacity: 0.9;
 }
 
 #confirmDestinoModal .modal-body {
@@ -53,7 +53,7 @@
     border-radius: 10px;
     padding: 10px 14px;
     font-family: "Londrina Solid", cursive;
-    letter-spacing: .3px;
+    letter-spacing: 0.3px;
     box-shadow: 0 6px 0 rgba(0, 0, 0, .12);
 }
 
@@ -71,7 +71,7 @@
     border-radius: 10px;
     padding: 10px 14px;
     font-family: "Londrina Solid", cursive;
-    letter-spacing: .3px;
+    letter-spacing: 0.3px;
     box-shadow: 0 6px 0 rgba(0, 0, 0, .12);
 }
 
