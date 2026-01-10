@@ -124,7 +124,7 @@ function pintarProximosDias(data) {
     // Contenedor donde se añadirán las tarjetas.
     const container = document.querySelector(".proximos-content");
     // Se limpia el contenido previo.
-    container.innerHTML = "";
+    container.replaceChildren();
 
     const hoyTexto = new Date().toDateString();
 
