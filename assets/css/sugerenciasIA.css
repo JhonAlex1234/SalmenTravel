@@ -1,4 +1,3 @@
-/* --- RESET & FONTS --- */
 * {
     padding: 0;
     margin: 0;
@@ -14,7 +13,6 @@ body {
 
 /* --- HEADER --- */
 .content {
-    margin: 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -26,15 +24,15 @@ body {
 }
 
 .content .Título h1 {
-    margin-top: 2px;
+    margin-top: 50px;
     font-weight: 400;
     font-size: 64px;
 }
 
 /* --- 3D FLIP CONTAINER SETUP --- */
 .chat-bot {
-    width: 350px;
-    height: 500px;
+    width: 500px;
+    height: 600px;
     perspective: 1000px;
     position: relative;
     z-index: 10;
@@ -84,14 +82,15 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: white;
+    background-color: salmon;
 }
 
 .bot-button img {
     width: 100%;
-    height: 100%;
+    top: -10px;
     object-fit: cover;
     display: block;
+    position: relative;
 }
 
 .bot-button:hover {
@@ -172,6 +171,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    width: 100%;
 }
 
 /* --- MESSAGE BUBBLES --- */
@@ -302,10 +302,58 @@ body {
     }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 480px) {
 
-    .notebook-wrapper {
-        min-width: 860px;
-        transform: scale(0.85);
+    /* Contenedor general */
+    .content {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        align-items: stretch;
+    }
+
+    /* Título */
+    .content .Título {
+        margin: 16px 0 8px;
+    }
+
+    .content .Título h1 {
+        font-size: 32px;
+        margin: 0;
+        padding: 0 16px;
+    }
+
+    /* El chat pasa a ser una pantalla completa */
+    .chat-bot {
+        width: 100%;
+        height: calc(100dvh - 96px); /* espacio para el título */
+        margin: 0;
+        max-width: none;
+        perspective: none;
+    }
+
+    /* Cerramos la cadena de alturas (CLAVE) */
+    .chat-card,
+    .card-face,
+    .card-back {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        outline: none;
+    }
+
+    /* Layout interno del chat */
+    .card-back {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* Scroll SOLO en el cuerpo del chat */
+    .chat-body {
+        flex: 1;
+        overflow-y: auto;
+        min-height: 0; /* 🔥 IMPRESCINDIBLE en Flexbox */
     }
 }

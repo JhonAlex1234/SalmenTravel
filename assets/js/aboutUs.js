@@ -75,11 +75,11 @@ const setupForm = () => {
         const clientParams = {
             name: name,               // {{name}} - Just the first name looks friendlier
             email: email,             // {{email}} - Crucial for "To Email" field
-            from_name: "TripPlanner+" // Fallback for standard fields
+            from_name: "SalmenTravel+" // Fallback for standard fields
         };
 
         try {
-            // Enviar ambos correos electrónicos en paralelo
+            // Se envian ambos correos electrónicos en paralelo
             await Promise.all([
                 sendEmail(EMAILJS_TEAM_TEMPLATE_ID, teamParams),
                 sendEmail(EMAILJS_CLIENT_TEMPLATE_ID, clientParams)
@@ -91,7 +91,7 @@ const setupForm = () => {
             contactForm.reset(); // Resetar el formulario
 
         } catch (error) {
-            // Gestionar errores
+            // Gestión de errores.
             // console.error('EmailJS Error:', error);
             formStatus.textContent = 'Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.';
             formStatus.style.color = '#B86954'; // Match site error/red color
@@ -108,4 +108,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) {
         setupForm();
     }
+});
+
+// Se espera a que todo el HTML esté completamente cargado, antes de ejecutar el código
+document.addEventListener("DOMContentLoaded", () => {
+    // Se selecciona el botón que tiene la clase "back-to-top", ya que será 
+    // el botón que cuando se haga click, hará subir la página.
+    const backToTopBtn = document.querySelector(".back-to-top");
+
+    // Se añade un evento de tipo "click" al botón.
+    backToTopBtn.addEventListener("click", () => {
+        // Se encarga de hacer que la ventana se desplace hasta la parte superior de la página.
+        window.scrollTo({
+            top: 0,                 
+            behavior: "smooth"      // Desplazamiento suave
+        });
+    });
 });
