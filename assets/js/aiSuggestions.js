@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { parse } from "marked"; 
+import { parse } from "marked";
 
 // --- CONFIGURACIÓN GENERAL DEL ASISTENTE ---
 
@@ -107,13 +107,13 @@ async function sendMessage() {
 }
 
 function addMessageToUI(text, sender) {
-    // Contenedor principal del mensaje
-    const messageDiv = document.createElement("div");
-    messageDiv.classList.add("message", sender);
+  // Contenedor principal del mensaje
+  const messageDiv = document.createElement("div");
+  messageDiv.classList.add("message", sender);
 
-    // Contenedor del contenido del mensaje
-    const contentDiv = document.createElement("div");
-    contentDiv.classList.add("message-content");
+  // Contenedor del contenido del mensaje
+  const contentDiv = document.createElement("div");
+  contentDiv.classList.add("message-content");
 
     // Se intenta parsear el texto como Markdown a HTML.
     let parsedContent;
@@ -137,12 +137,12 @@ function addMessageToUI(text, sender) {
     const timeSpan = document.createElement("span");
     timeSpan.classList.add("timestamp");
 
-    const time = new Date().toLocaleTimeString("es-ES", {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
+  const time = new Date().toLocaleTimeString("es-ES", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
-    timeSpan.textContent = time;
+  timeSpan.textContent = time;
 
     // Se ensamblan las partes del mensaje
     messageDiv.appendChild(contentDiv);
@@ -154,7 +154,6 @@ function addMessageToUI(text, sender) {
     // Scroll automático al último mensaje.
     chatWindow.scrollTop = chatWindow.scrollHeight;
 }
-
 
 // --- EVENT LISTENERS ---
 
@@ -176,8 +175,8 @@ const closeButton = document.getElementById("closeButton");
 // alternar la clase "is-flipped", que activa la animación 3D definida en el CSS,
 // permitiendo mostrar u ocultar la parte trasera del "teléfono".
 function toggleChat() {
-    const card = document.getElementById('chatCard');
-    card.classList.toggle('is-flipped');
+  const card = document.getElementById("chatCard");
+  card.classList.toggle("is-flipped");
 }
 
 // Cuando se hace click en el icono del bot (Salmen), se ejecuta la animación

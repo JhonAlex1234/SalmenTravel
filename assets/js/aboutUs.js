@@ -1,75 +1,78 @@
 // Configuración de EmailJS
-const EMAILJS_USER_ID = 'HqNmxUPzCr_nbTFjX'; // Clave pública de usuario
-const EMAILJS_SERVICE_ID = 'service_lsbaett'; 
-const EMAILJS_TEAM_TEMPLATE_ID = 'template_f9o5ko9'; // Notificación al equipo
-const EMAILJS_CLIENT_TEMPLATE_ID = 'template_phu1crw'; // Respuesta automática al cliente
+const EMAILJS_USER_ID = "HqNmxUPzCr_nbTFjX"; // Clave pública de usuario
+const EMAILJS_SERVICE_ID = "service_lsbaett";
+const EMAILJS_TEAM_TEMPLATE_ID = "template_f9o5ko9"; // Notificación al equipo
+const EMAILJS_CLIENT_TEMPLATE_ID = "template_phu1crw"; // Respuesta automática al cliente
 
 // DOM elements
-const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
-const submitBtn = document.getElementById('submit-btn');
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitBtn = document.getElementById("submit-btn");
 
 // Función para enviar un correo electrónico usando EmailJS API
 const sendEmail = async (templateId, templateParams) => {
-    const url = 'https://api.emailjs.com/api/v1.0/email/send';
-    
-    const data = {
-        service_id: EMAILJS_SERVICE_ID,
-        template_id: templateId,
-        user_id: EMAILJS_USER_ID,
-        template_params: templateParams
-    };
+  const url = "https://api.emailjs.com/api/v1.0/email/send";
 
-    const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-    });
+  const data = {
+    service_id: EMAILJS_SERVICE_ID,
+    template_id: templateId,
+    user_id: EMAILJS_USER_ID,
+    template_params: templateParams,
+  };
 
-    if (!response.ok) {
-        throw new Error(`Error sending email template ${templateId}`);
-    }
-    return response;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Error sending email template ${templateId}`);
+  }
+  return response;
 };
 
 // Funcion para manejar el envío del formulario
 // https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript
 
 const setupForm = () => {
-    contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault(); 
-        // Deshabilitar el botón para evitar envíos múltiples y mostrar estado de envío
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando...';
-        formStatus.textContent = '';
-        formStatus.style.color = 'black';
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    // Deshabilitar el botón para evitar envíos múltiples y mostrar estado de envío
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando...";
+    formStatus.textContent = "";
+    formStatus.style.color = "black";
 
-        // Extraer datos del formulario
-        const formData = new FormData(contactForm);
-        const name = formData.get('name');
-        const surname = formData.get('surname');
-        const email = formData.get('email');
-        const message = formData.get('message');
-        const fullName = `${name} ${surname}`;
+    // Extraer datos del formulario
+    const formData = new FormData(contactForm);
+    const name = formData.get("name");
+    const surname = formData.get("surname");
+    const email = formData.get("email");
+    const message = formData.get("message");
+    const fullName = `${name} ${surname}`;
 
-        // Generar fecha y hora en formato español para el email del equipo
-        const now = new Date();
-        const dateStr = now.toLocaleDateString('es-ES'); // dd/mm/yyyy
-        const timeStr = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); // HH:MM
+    // Generar fecha y hora en formato español para el email del equipo
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("es-ES"); // dd/mm/yyyy
+    const timeStr = now.toLocaleTimeString("es-ES", {
+      hour: "2-digit",
+      minute: "2-digit",
+    }); // HH:MM
 
-        // Preparar los parámetros según las variables del template del email del equipo
-        const teamParams = {
-            from_name: fullName,      // {{from_name}}
-            from_email: email,        // {{from_email}}
-            message: message,         // {{message}}
-            date: dateStr,            // {{date}}
-            time: timeStr,            // {{time}}
-            name: fullName,           // {{name}} 
-            email: email,             // {{email}} 
-            team_email: "albamaria.ruiz@students.salle.url.edu" // {{team_email}}
-        };
+    // Preparar los parámetros según las variables del template del email del equipo
+    const teamParams = {
+      from_name: fullName, // {{from_name}}
+      from_email: email, // {{from_email}}
+      message: message, // {{message}}
+      date: dateStr, // {{date}}
+      time: timeStr, // {{time}}
+      name: fullName, // {{name}}
+      email: email, // {{email}}
+      team_email: "albamaria.ruiz@students.salle.url.edu", // {{team_email}}
+    };
 
         // Preparar los parámetros según las variables del template del email del cliente
         const clientParams = {
@@ -104,10 +107,10 @@ const setupForm = () => {
 };
 
 // Inicializar el formulario cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', () => {
-    if (contactForm) {
-        setupForm();
-    }
+document.addEventListener("DOMContentLoaded", () => {
+  if (contactForm) {
+    setupForm();
+  }
 });
 
 // Se espera a que todo el HTML esté completamente cargado, antes de ejecutar el código
