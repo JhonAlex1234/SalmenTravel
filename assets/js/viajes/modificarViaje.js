@@ -6,7 +6,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 
 /* LocalStorage helpers */
 
-// Retorna el array de viajes en el LocalStorage, si no encuentra viajes retornamos un array vacío
+// Retorna el JSON de viajes en el LocalStorage, si no encuentra viajes retornamos un array vacío
 function getTravels() {
   return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 }

@@ -2,7 +2,7 @@ const STORAGE_KEY = "viajes"; // Clave para guardar el array de viajes en LocalS
 const API_KEY = "fde5b67aba20a2fc496754068b88aaf3"; // OpenWeather API key
 let resultadosGeo = []; // Guardamos los resultados de la consulta de la API en este array
 
-// Retorna el array de viajes en el LocalStorage, si no encuentra viajes retornamos un array vacío
+// Retorna el JSON de viajes en el LocalStorage, si no encuentra viajes retornamos un array vacío
 function getTravels() {
   return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 }
