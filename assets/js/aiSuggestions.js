@@ -183,3 +183,23 @@ function toggleChat() {
 // para mostrar el chat.
 botButton.addEventListener("click", e => toggleChat())
 closeButton.addEventListener("click", e => toggleChat())
+
+// Referencias al contenedor completo del chat y al área interna donde están
+// los mensajes.
+const cardBack = document.querySelector(".card-back");
+const chatBody = document.querySelector(".chat-body");
+
+// // Se captura el evento de la rueda del ratón sobre el teléfono.
+cardBack.addEventListener("wheel", (e) => {
+        // Se cancela el comportamiento por defecto del navegador
+        // para evitar que el body haga scroll.
+        e.preventDefault();
+        // Se redirige manualmente el movimiento de la rueda al contenedor
+        // de mensajes (.chat-body).
+        chatBody.scrollTop += e.deltaY;
+        },
+      // Se pone passive a false para permitir el uso de preventDefault() en 
+      // eventos de tipo "wheel".
+    { passive: false }
+
+);

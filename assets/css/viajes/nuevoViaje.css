@@ -7,7 +7,6 @@
 
 body {
     background-color: #EDE5D0;
-    font-family: "Josefin Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
     color: #222;
 }
 
@@ -599,6 +598,11 @@ h1 {
     opacity: 0.5;
 }
 
+.preview-wrapper h2{
+    font-size: 20px !important;
+    font-weight: 100 !important;
+}
+
 /* =========================
    RESPONSIVE
    ========================= */
@@ -692,5 +696,11 @@ h1 {
 
     .page-right {
         padding-top: 22px;
+    }
+}
+
+@media (max-width: 600px){
+    .subtitulo{
+        margin-left: 10px;
     }
 }

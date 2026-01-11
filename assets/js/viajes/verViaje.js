@@ -532,6 +532,25 @@ function initActivityModalEvents() {
             return;
         }
 
+        // Si se encuentra una actividad con el mismo rango de horas, no se puede añadir en el mismo día
+        const activities = uiState.travel.actividades[modalDayKey] ?? [];
+
+        for (let i = 0; i < activities.length; i++) {
+            const activity = activities[i];
+
+            // Se envía la alerta al usuario que no puede añadir dicha actividad
+            if (activity.start === start && activity.end === end) {
+                await uiAlert(
+                    "Las horas de esta actividad no pueden ser las mismas que las de otra actividad.",
+                    {
+                        title: "Horas inválidas",
+                        type: "warning",
+                    }
+                );
+                return;
+            }
+        }
+
         // Se guarda el viaje
         const travel = uiState.travel;
 

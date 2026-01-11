@@ -143,3 +143,10 @@
     padding-top: 22px;
   }
 }
+
+
+@media (max-width: 600px){
+    .subtitulo{
+        margin-left: 10px;
+    }
+}

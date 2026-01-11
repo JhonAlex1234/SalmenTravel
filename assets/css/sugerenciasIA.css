@@ -310,7 +310,6 @@
     }
 
     @media (max-width: 480px) {
-
         /* Contenedor general */
         .content {
             width: 100%;
@@ -322,12 +321,14 @@
         /* Título */
         .content .Título {
             margin: 16px 0 8px;
+            display: none;
         }
 
         .content .Título h1 {
             font-size: 32px;
             margin: 0;
             padding: 0 16px;
+            display: none;
         }
 
         /* El chat pasa a ser una pantalla completa, para que sea responsive correctamente para móvil. */
